@@ -12,6 +12,13 @@ de:
   back_to_top: "Nach oben"
   back_to_community: "Community"
   hot_nav_label: "Meist diskutiert"
+  topic_draft:
+    title: "Entwurf speichern?"
+    message: "Möchtest du dieses Thema als Entwurf speichern und später weiterschreiben?"
+    save: "Entwurf speichern"
+    discard: "Verwerfen"
+    continue: "Weiterschreiben"
+    save_failed: "Der Entwurf konnte nicht gespeichert werden. Bitte versuche es erneut."
   tos: "AGB"
   privacy: "Datenschutz"
   imprint: "Impressum"
