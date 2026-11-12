@@ -25,6 +25,17 @@ palettes. `color-palette-selector.gjs` registers the header menu;
 `wiblio-color-palettes.js` identifies the active theme's palettes and marks Neutral
 for its light gray page background in `color-mappings.scss`.
 
+Closing or cancelling a new topic with content opens a theme-owned dialog offering
+to save the draft, discard it, or continue writing. Dismissing the dialog keeps the
+editor open. Saving waits for any pending autosave and the final save before
+closing; a failed save or deletion keeps the editor content available for retry.
+The extension lives in `pre-initializers/topic-draft-confirmation.js` and
+`components/modal/topic-draft.gjs`. Replies, edits, private messages, minimization,
+and background autosaving retain the core behavior. Reloading or closing the
+browser tab uses Discourse's existing draft handling, without this dialog.
+Theme tests declare Chat and zlb-community as dependencies in `about.json` for
+the existing chat connector and sidebar initializer ordering.
+
 Chat bubbles, chat controls, and full-page chat styling live in the separate
 `wiblio-chat-bubbles` theme component, declared in `about.json` under `components`.
 Discourse installs and attaches it when installing Wiblio with component
@@ -46,15 +57,23 @@ variables. Community lobby layout remains in this theme.
 `zlb-community-sidebar` initializes. Its header action opens the configured navigation
 category, using the same wide click area as the forum header in `sidebar.scss`.
 
+The sidebar footer shows legal links in community contexts and full-page chat.
+`sidebar.scss` uses the `has-full-page-chat` body class to keep them visible when
+chat is opened outside a community context.
+
 The dashboard events and forum cards have full-card navigation links, added
 by `community-card-links.js` and styled with `.w-community-card-link`. Individual
 event and subcategory links stay independently clickable above the card link.
 The top-corner arrow slides in on hover or keyboard focus, stays visible on touch
 devices, and respects reduced motion.
 
-Dashboard topic cards, including pinned topics, use the same full-card click
-behavior as forum topic lists. Links and controls within each card keep their
-individual actions.
+Dashboard topic cards use the same full-card click behavior as forum topic lists.
+Links and controls within each card keep their individual actions. Pinned topics
+use `dashboard-pinned-topic-card.gjs` with the shared community card styling and
+only the topic title. The title link covers the whole card and has a visible
+keyboard focus outline. It shows the same navigation arrow on hover, keyboard
+focus, and touch devices as the events and forum cards. No other icons, excerpts,
+or metadata are rendered.
 
 The forum expander marks the current subcategory button with
 `.zlb-community-category-button.is-active`. The theme updates this class on navigation.
@@ -88,6 +107,27 @@ documentation categories; other routes retain the incoming transformer value.
 Header and bulk-selection styles in `organisms/topic-list.scss` are scoped to
 `.topic-list.--d-topic-cards`, leaving standard tables' headers and controls intact.
 
+The `serialize_topic_excerpts` modifier in `about.json` includes excerpts in topic
+list responses for both pinned and unpinned topics. High-context topic cards
+display these excerpts using the core `TopicExcerpt` component, limited to two
+lines by `stylesheets/molecules/topic-cards.scss`. The dashboard topic list passes
+`hideExcerpt` to omit excerpts; title-only pinned dashboard cards also omit them.
+
+`topic-card-avatar.gjs` renders the system user's small site logo with the core
+`DLightDarkImg` component, respecting the active light, dark, or automatic mode.
+This applies to both the topic creator and reply avatars. Without a dark logo,
+the existing logo remains visible. Custom system avatars and other users retain
+the standard avatar helper.
+Logo detection resolves relative and absolute image URLs against the current
+origin before comparing them: the system avatar can be relative while the site
+logo setting is absolute.
+
+The dashboard topic list fades at both vertical edges in `organisms/grid.scss`.
+At the large breakpoint, the topic list scrolls independently inside the dashboard
+column so the fades remain at the viewport edges and the create-topic action stays
+outside the mask. Topic-body padding keeps the first and last cards fully readable
+at the scroll boundaries.
+
 When the community plugin is enabled, `back-to-community-button.gjs` replaces
 the mobile chat header's forum label with the translated community label. It
 preserves the link, icon, and rendering markers and leaves other links unchanged.
@@ -97,6 +137,14 @@ preserves the link, icon, and rendering markers and leaves other links unchanged
 For more information working with and installing Discourse, please see the [Discourse documentation](https://meta.discourse.org/t/introduction-to-discourse-development).
 
 ## Developing locally
+
+When Discourse runs in the local `discourse_dev` Docker container, run Rails
+commands inside that container via `bin/docker/exec` from the Discourse root.
+Booting Rails on the host rewrites the generated `public/fonts` and
+`public/images/emoji` symlinks to host gem paths that the container cannot read.
+If fonts or emojis return 404 afterward, restore those symlinks using the
+container's Bundler-resolved gem paths, then verify an emoji URL and
+`/fonts/InterVariable.woff2` return HTTP 200.
 
 To develop the theme on a local instance of discourse, you need the `discourse_theme` gem. Run the following commands in the root folder of the theme:
 
