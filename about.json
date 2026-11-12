@@ -29,6 +29,7 @@
       "heart",
       "user-plus"
     ],
+    "serialize_topic_excerpts": true,
     "serialize_topic_is_hot": true,
     "only_theme_color_schemes": true
   },

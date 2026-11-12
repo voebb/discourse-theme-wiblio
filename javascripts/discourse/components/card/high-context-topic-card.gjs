@@ -12,7 +12,6 @@ import TopicStatus from "discourse/components/topic-status";
 import topicFeaturedLink from "discourse/helpers/topic-featured-link";
 import { shortDateNoYear } from "discourse/lib/formatter";
 import { or } from "discourse/truth-helpers";
-import avatar from "discourse/ui-kit/helpers/d-avatar";
 import { categoryLinkHTML } from "discourse/ui-kit/helpers/d-category-link";
 import concatClass from "discourse/ui-kit/helpers/d-concat-class";
 import discourseTags from "discourse/ui-kit/helpers/d-discourse-tags";
@@ -21,6 +20,7 @@ import icon from "discourse/ui-kit/helpers/d-icon";
 import number from "discourse/ui-kit/helpers/d-number";
 import { i18n } from "discourse-i18n";
 import { getTopicStatusBadge } from "../../lib/topic-status-badge";
+import TopicCardAvatar from "./topic-card-avatar";
 
 export default class HighContextTopicCard extends Component {
   @service capabilities;
@@ -90,7 +90,10 @@ export default class HighContextTopicCard extends Component {
   }
 
   get hasExcerpt() {
-    return this.args.topic.excerpt || this.args.topic.hasExcerpt;
+    return (
+      !this.args.hideExcerpt &&
+      (this.args.topic.excerpt || this.args.topic.hasExcerpt)
+    );
   }
 
   get statusBadge() {
@@ -149,7 +152,7 @@ export default class HighContextTopicCard extends Component {
       <div class="hc-topic-card__header">
         <div class="hc-topic-card__op">
           <div class="hc-topic-card__avatar">
-            {{avatar this.topicCreator imageSize="medium"}}
+            <TopicCardAvatar @user={{this.topicCreator}} @imageSize="medium" />
           </div>
           <div class="hc-topic-card__op-info">
             <span class="hc-topic-card__op-timestamp">
@@ -228,7 +231,7 @@ export default class HighContextTopicCard extends Component {
                     class="hc-topic-card__reply-user"
                     title={{user.username}}
                   >
-                    {{avatar user imageSize="tiny"}}
+                    <TopicCardAvatar @user={{user}} @imageSize="tiny" />
                   </span>
                 {{/each}}
               </div>

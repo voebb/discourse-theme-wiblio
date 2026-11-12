@@ -145,6 +145,12 @@
       height: 32px;
       width: 32px;
     }
+
+    &:has(img.avatar[title="system"]) {
+      border: 1px solid var(--w-box-shadow-color);
+      border-radius: var(--w-border-radius-full);
+      box-shadow: 2px 2px 0 var(--w-box-shadow-color);
+    }
   }
 
   &__status {
