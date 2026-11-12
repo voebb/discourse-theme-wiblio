@@ -5,6 +5,7 @@
 # https://translate.discourse.org/
 
 de:
+  neutral_palette: "Neutral"
   clear_category_selection: "Auswahl aufheben"
   hide_subcategories: "Unterkategorien ausblenden"
   show_subcategories: "Unterkategorien einblenden"

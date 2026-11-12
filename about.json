@@ -8,6 +8,9 @@
   "minimum_discourse_version": null,
   "maximum_discourse_version": null,
   "components": ["https://github.com/voebb/wiblio-chat-bubbles"],
+  "tests": {
+    "requiredPlugins": ["chat", "git@github.com:bitcrowd/zlb-community.git"]
+  },
   "assets": {
     "rhomb": "assets/rhomb.svg",
     "bg": "assets/bg.svg",
@@ -30,7 +33,7 @@
     "only_theme_color_schemes": true
   },
   "color_schemes": {
-    "Wiblio Light": {
+    "Wiblio Default": {
       "primary": "000000",
       "secondary": "ffffff",
       "tertiary": "3cd6db",
@@ -39,6 +42,20 @@
       "hover": "d1ffff",
       "selected": "64eef2",
       "love": "e69bae",
+      "header_primary": "000000",
+      "success": "8AFFB6",
+      "danger": "f4776a"
+    },
+    "Wiblio Neutral": {
+      "primary": "000000",
+      "secondary": "ffffff",
+      "tertiary": "808080",
+      "quaternary": "b3b3b3",
+      "highlight": "e2e2e2",
+      "hover": "f0f0f0",
+      "selected": "e6e6e6",
+      "love": "e69bae",
+      "header_background": "ffffff",
       "header_primary": "000000",
       "success": "8AFFB6",
       "danger": "f4776a"

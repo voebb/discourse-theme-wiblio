@@ -1,5 +1,30 @@
 # wiblio
 
+## Color palettes
+
+Wiblio includes Wiblio Default, Wiblio Dark, and the light **Wiblio Neutral** palette.
+Neutral uses white surfaces and gray accents, retaining Wiblio's status colors.
+The page background image is disabled for Neutral in `stylesheets/_base/html.scss`.
+The header color menu offers Light, Neutral, Dark, and Auto. Selecting Neutral
+forces light mode; the other options restore Wiblio Default as the light palette.
+Palette changes reload the page and are remembered in this browser for both
+anonymous and signed-in visitors, using Discourse's color-scheme cookie.
+
+After installing or updating the theme, enable **Can be selected by users** for
+**Wiblio Neutral** in the admin color palettes. Discourse imports theme palettes without
+that flag, and only accepts a nondefault palette's cookie when it is selectable.
+Keep Wiblio Default and Wiblio Dark as the theme's default light and dark palettes.
+Renaming a palette in `about.json` creates a new palette in Discourse and removes
+the old one. After a rename, reassign the theme's default palettes and enable user
+selection for the new neutral palette. Browser selections pointing to removed
+palette IDs need to be selected again in the header menu. The role-to-name mapping
+in `wiblio-color-palettes.js` accepts the current names and the former Wiblio Light
+and Neutral names; update that mapping for any further renames.
+The theme's `only_theme_color_schemes` modifier includes Neutral in the available
+palettes. `color-palette-selector.gjs` registers the header menu;
+`wiblio-color-palettes.js` identifies the active theme's palettes and marks Neutral
+for its light gray page background in `color-mappings.scss`.
+
 Chat bubbles, chat controls, and full-page chat styling live in the separate
 `wiblio-chat-bubbles` theme component, declared in `about.json` under `components`.
 Discourse installs and attaches it when installing Wiblio with component

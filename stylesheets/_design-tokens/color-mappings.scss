@@ -43,3 +43,10 @@
     oklch(from var(--danger) calc(0.8 + l * 0.24) calc(c * 1.7) h)
   );
 }
+
+:root.wiblio-neutral-palette {
+  --w-html-background: light-dark(
+    var(--primary-low),
+    oklch(from var(--tertiary) calc(l * 0.15) calc(c * 0.7) h)
+  );
+}
