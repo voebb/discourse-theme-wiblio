@@ -1,21 +1,15 @@
 @use "lib/viewport";
+@use "../_design-tokens/mixins";
 
 // Resolve category colors on each badge; quote badges carry them on a span.
 .badge-category__wrapper,
 .quote .badge-category,
 .zlb-community-category-icon {
-  --badge-category-bg: light-dark(
-    oklch(from var(--category-badge-color) 97% calc(c * 0.3) h),
-    oklch(from var(--category-badge-color) 45% calc(c * 0.5) h)
-  );
+  @include mixins.category-badge-colors;
 }
 
 .badge-category__wrapper,
 .quote .badge-category {
-  --badge-category-text: light-dark(
-    oklch(from var(--category-badge-color) 20% calc(c * 1) h),
-    oklch(from var(--category-badge-color) 100% calc(c * 0.9) h)
-  );
   padding-inline: var(--space-2);
   border-radius: var(--w-border-radius-full);
   border: 1px solid transparent;
@@ -39,8 +33,7 @@
   transition: border-color 0.2s ease;
 
   &:hover {
-    border: 1px solid
-      oklch(from var(--category-badge-color) 65% calc(c * 0.5) h) !important;
+    border: 1px solid var(--badge-category-border-hover) !important;
   }
 
   .badge-category__name {

@@ -6,6 +6,18 @@ $button-heights: (
   lg: var(--space-12),
 );
 
+@mixin category-badge-colors($color: var(--category-badge-color)) {
+  --badge-category-bg: light-dark(
+    oklch(from #{$color} 97% calc(c * 0.3) h),
+    oklch(from #{$color} 45% calc(c * 0.5) h)
+  );
+  --badge-category-text: light-dark(
+    oklch(from #{$color} 20% calc(c * 1) h),
+    oklch(from #{$color} 100% calc(c * 0.9) h)
+  );
+  --badge-category-border-hover: oklch(from #{$color} 65% calc(c * 0.5) h);
+}
+
 @mixin button-shadow($offset-y: 3px, $hover-background: var(--d-hover)) {
   box-shadow: 2px $offset-y var(--w-box-shadow-color);
   transition: var(--w-transition);

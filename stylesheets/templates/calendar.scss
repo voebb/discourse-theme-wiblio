@@ -1,4 +1,80 @@
+@use "lib/viewport";
+@use "../_design-tokens/mixins";
+
 .fc.fc-media-screen {
-  position: relative;
-  z-index: 1;
+  margin-block-start: var(--space-6);
+
+  .fc-button-group:not(:has(.fc-timeGridDay-button)) {
+    padding: 0;
+    overflow-x: unset;
+  }
+}
+
+.fc-view-harness {
+  border-radius: var(--w-border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  outline: 1px solid var(--content-border-color);
+}
+
+.fc-scrollgrid {
+  border-radius: var(--w-border-radius-lg);
+}
+
+.fc-event {
+  @include mixins.category-badge-colors(
+    var(--w-calendar-event-color, var(--fc-event-bg-color))
+  );
+
+  // FullCalendar sets event backgrounds, borders and text colors inline.
+  background-color: var(--badge-category-bg) !important;
+  border: 1px solid transparent;
+  border-radius: var(--w-border-radius-full) !important;
+  padding-inline: var(--space-1);
+  margin-inline: var(--space-1) !important;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--badge-category-border-hover) !important;
+  }
+
+  .fc-event-main {
+    // Topic calendars can also set the title color inline.
+    color: var(--badge-category-text) !important;
+  }
+
+  .fc-event-title {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
+
+.fc-daygrid-event {
+  border-radius: var(--w-border-radius-full);
+}
+
+.fc-toolbar-title {
+  position: absolute;
+  top: 3.5rem;
+  left: var(--space-3);
+
+  @include viewport.from(md) {
+    left: var(--space-4);
+    font-size: var(--font-up-2) !important;
+  }
+
+  @include viewport.from(lg) {
+    left: var(--space-5);
+  }
+}
+
+.fc-timegrid-axis-cushion {
+  font-size: var(--font-down-3);
+  font-weight: 500;
+}
+
+.fc-timegrid-slot-label-cushion {
+  font-size: var(--font-down-2);
+  font-weight: 500;
 }

@@ -1,0 +1,82 @@
+#main-outlet:has(.zlb-community-category-header) #navigation-bar,
+.fc.fc-media-screen .fc-button-group {
+  box-sizing: border-box;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  height: var(--space-10);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+#main-outlet:has(.zlb-community-category-header) #navigation-bar,
+.fc .fc-button-group:has(.fc-timeGridDay-button) {
+  border-radius: var(--w-border-radius-full);
+  border: 1px solid var(--primary);
+  transition: var(--w-transition);
+
+  &:hover {
+    border-color: var(--content-border-color-hover);
+  }
+}
+
+#main-outlet:has(.zlb-community-category-header) {
+  #navigation-bar {
+    --d-nav-color: var(--primary-high);
+    --d-nav-bg-color: transparent;
+    --d-nav-color--hover: var(--primary);
+    --d-nav-bg-color--hover: var(--d-hover);
+    --d-nav-color--active: var(--secondary);
+    --d-nav-bg-color--active: var(--w-secondary-soft);
+    --d-nav-underline-height: 0;
+    margin: 0;
+
+    > li > a {
+      border-radius: var(--w-border-radius-full);
+
+      &.active {
+        box-shadow: var(--shadow-card);
+
+        &:hover {
+          color: var(--d-nav-color--active);
+          background: var(--d-nav-bg-color--active);
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--tertiary);
+        outline-offset: 0;
+      }
+    }
+  }
+}
+
+.fc .fc-button-group:has(.fc-timeGridDay-button) {
+  > .fc-button.fc-button-primary {
+    margin: 0;
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--w-border-radius-full);
+    color: var(--primary-high);
+    background: transparent;
+    line-height: var(--line-height-small);
+    box-shadow: none;
+    transition: var(--w-transition);
+
+    &:hover:not(:disabled),
+    &:focus:not(:disabled) {
+      color: var(--primary);
+      background: var(--d-hover);
+    }
+
+    &:not(:disabled):is(.fc-button-active, :active) {
+      color: var(--secondary) !important;
+      background: var(--w-secondary-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--tertiary);
+      outline-offset: 0;
+    }
+  }
+}

@@ -82,42 +82,31 @@
 }
 
 // Events
-.fc-createEvent-button {
-  @include mixins.button-special;
-}
+.fc {
+  .fc-button:not([class*="fc-time"], [class*="fc-day"], [class*="fc-list"]) {
+    border-radius: var(--w-border-radius-full);
+    background-color: transparent;
+    height: var(--space-10);
+    transition: var(--w-transition);
 
-// button-category
-.zlb-community-category-button {
-  --zlb-card-background-color: var(--primary-very-low) !important;
-  --zlb-category-button-hover-background-color: var(--w-hover-neutral);
-  --zlb-category-button-active-background-color: var(--tertiary-very-low);
-  --zlb-category-button-hover-border-color: var(--content-border-color-hover);
-  transition: background-color 0.2s ease;
-
-  &__description {
-    font-size: var(--font-down-2);
-  }
-
-  &.is-active {
-    background-color: var(--d-selected);
-    border-color: var(--content-border-color-hover);
-    cursor: default;
-  }
-}
-
-.zlb-community-grid--category-expander {
-  .zlb-community-category-button.is-active {
-    cursor: pointer;
-  }
-
-  .zlb-community-category-button {
-    & > .w-forum-category-reset {
-      font-weight: 500;
-      color: var(--tertiary-low-mid);
+    &:not([disabled]):hover {
+      background-color: var(--d-hover);
+      border-color: var(--content-border-color-hover);
     }
+  }
 
-    &:hover > .w-forum-category-reset {
-      color: var(--tertiary);
+  .fc-button-group {
+    &:has(.fc-prev-button) {
+      > .fc-button.fc-button-primary {
+        @include mixins.icon-button-circle;
+
+        &,
+        .fc-icon {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      }
     }
   }
 }
