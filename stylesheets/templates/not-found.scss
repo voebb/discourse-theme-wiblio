@@ -1,0 +1,14 @@
+.page-not-found {
+  .heading {
+    flex-direction: column !important;
+
+    .title_wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}
+
+.page-not-found-topics {
+  display: none;
+}

@@ -20,11 +20,11 @@
   // Logo
   .home-logo-wrapper-outlet {
     overflow: visible;
+  }
 
-    .title {
-      --d-logo-height: var(--w-header-button-size);
-      overflow: visible;
-    }
+  .title {
+    --d-logo-height: var(--w-header-button-size);
+    overflow: visible !important;
   }
 
   &-icons {
@@ -40,15 +40,9 @@ body.scrolled {
   }
 }
 
+.btn-sidebar-toggle,
+.d-header-icons .btn.icon,
 .d-header-icons .language-switcher .language-switcher-trigger,
-.d-header-icons
-  > .header-color-scheme-toggle
-  > .interface-color-selector-trigger,
-.header-sidebar-toggle .btn-sidebar-toggle,
-#search-button,
-.chat-header-icon .btn,
-#toggle-current-user,
-#toggle-hamburger-menu,
 #site-logo {
   box-sizing: border-box !important;
   width: var(--w-header-button-size);
@@ -73,9 +67,14 @@ body.scrolled {
   margin-inline-end: var(--space-2);
 }
 
-#toggle-current-user {
-  img.avatar {
-    width: 100%;
+.d-header-icons #toggle-current-user img.avatar {
+  width: var(--w-header-button-size);
+  height: var(--w-header-button-size);
+  border: 1px solid var(--w-box-shadow-color);
+  transition: filter 0.5s ease;
+
+  &:hover {
+    filter: brightness(120%) saturate(150%);
   }
 }
 

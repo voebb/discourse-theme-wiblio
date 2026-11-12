@@ -1,7 +1,7 @@
 :root {
   // custom
   --w-html-background: light-dark(
-    var(--tertiary-400),
+    var(--tertiary-300),
     oklch(from var(--tertiary) calc(l * 0.15) calc(c * 0.7) h)
   );
   --w-box-shadow-color: light-dark(var(--primary), var(--primary-medium));
@@ -37,6 +37,12 @@
   --tertiary-medium: var(--tertiary-600);
   --tertiary-high: var(--tertiary-900);
 
+  // quaternary
+  --quaternary-high: light-dark(
+    oklch(from var(--quaternary) calc(l * 0.6) c h),
+    oklch(from var(--quaternary) calc(l * 0.8) c h)
+  );
+
   // danger & success
   --danger-hover: light-dark(
     oklch(from var(--danger) calc(l * 0.8) calc(c * 1.1) h),
@@ -44,9 +50,9 @@
   );
 }
 
-:root.wiblio-neutral-palette {
-  --w-html-background: light-dark(
-    var(--primary-low),
-    oklch(from var(--tertiary) calc(l * 0.15) calc(c * 0.7) h)
-  );
-}
+// :root.wiblio-neutral-palette {
+//   --w-html-background: light-dark(
+//     var(--primary-low),
+//     oklch(from var(--tertiary) calc(l * 0.15) calc(c * 0.7) h)
+//   );
+// }

@@ -53,6 +53,7 @@
 @use "molecules/topic-type-selection-popup";
 
 // Organisms
+@use "organisms/category-boxes";
 @use "organisms/composer";
 @use "organisms/editor";
 @use "organisms/grid";
@@ -68,9 +69,9 @@
 
 // Templates
 @use "templates/calendar";
-@use "templates/categories";
 @use "templates/group";
 @use "templates/lobby";
+@use "templates/not-found";
 @use "templates/static";
 @use "templates/styleguide";
 @use "templates/topic-pm";

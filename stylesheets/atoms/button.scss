@@ -190,17 +190,12 @@
 }
 
 // navbar
+.btn-sidebar-toggle,
+.d-header-icons .btn.icon,
 .d-header-icons .language-switcher .language-switcher-trigger,
-.d-header-icons
-  > .header-color-scheme-toggle
-  > .interface-color-selector-trigger,
-.header-sidebar-toggle .btn-sidebar-toggle,
-#search-button,
-.chat-header-icon .btn,
-#toggle-current-user,
-#toggle-hamburger-menu,
 #site-logo {
-  height: var(--w-header-button-size);
+  height: var(--w-header-button-size) !important;
+  min-width: var(--w-header-button-size) !important;
   padding: 0;
   border: 1px solid var(--w-box-shadow-color) !important;
   border-radius: var(--w-border-radius-full);
@@ -221,6 +216,14 @@
   }
 }
 
+#site-logo {
+  border-radius: var(--w-border-radius-lg);
+
+  &.logo-small {
+    border-radius: var(--w-border-radius-full);
+  }
+}
+
 .header-sidebar-toggle .btn-sidebar-toggle {
   .d-icon {
     fill: var(--d-header-icon-color);
@@ -229,17 +232,6 @@
   &:hover {
     svg {
       fill: var(--d-header-icon-color--hover);
-    }
-  }
-}
-
-#toggle-current-user {
-  img.avatar {
-    height: 100%;
-    transition: filter 0.5s ease;
-
-    &:hover {
-      filter: brightness(120%) saturate(150%);
     }
   }
 }
@@ -286,7 +278,7 @@
 
 .sidebar__panel-switch-button {
   @include mixins.button-special(1rem);
-  background-color: var(--w-html-background);
+  background-color: light-dark(var(--w-html-background), initial);
 }
 
 // topic-timeline
@@ -396,4 +388,15 @@ body.signup-page {
 .group-members .group-member-dropdown summary {
   border: 0 !important;
   background-color: transparent;
+}
+
+// trash button
+.btn-icon.btn-danger {
+  .d-icon {
+    color: var(--d-button-danger-icon-color);
+  }
+
+  &:hover {
+    color: var(--d-button-danger-text-color--hover);
+  }
 }
