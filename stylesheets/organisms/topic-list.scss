@@ -53,7 +53,6 @@
         .bulk-select-topics {
           position: absolute;
           right: 0;
-          top: -var(--space-10);
           background: transparent;
           border-radius: var(--d-border-radius);
           display: flex;
@@ -67,4 +66,8 @@
       }
     }
   }
+}
+
+.topic-list > .topic-list-body > .topic-list-item.last-visit:hover {
+  border-color: var(--content-border-color-hover);
 }

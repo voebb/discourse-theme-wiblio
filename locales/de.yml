@@ -6,6 +6,7 @@
 
 de:
   neutral_palette: "Neutral"
+  bulk_clear_all: "Alle abwählen"
   clear_category_selection: "Auswahl aufheben"
   hide_subcategories: "Unterkategorien ausblenden"
   show_subcategories: "Unterkategorien einblenden"
