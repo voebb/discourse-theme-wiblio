@@ -1,3 +1,5 @@
+import escape from "discourse/lib/escape";
+import { getURLWithCDN } from "discourse/lib/get-url";
 import { withPluginApi } from "discourse/lib/plugin-api";
 import { customPanels } from "discourse/lib/sidebar/custom-sections";
 import DiscourseURL from "discourse/lib/url";
@@ -19,6 +21,41 @@ export default {
         return;
       }
 
+      const interfaceColor = api.container.lookup("service:interface-color");
+      const session = api.container.lookup("service:session");
+      const logoIcon = "wiblio-general-nav-logo";
+
+      api.registerIconRenderer({
+        name: logoIcon,
+
+        string({ id }) {
+          if (id !== logoIcon) {
+            return;
+          }
+
+          const logo = siteSettings.site_logo_small_url;
+          const darkLogo = siteSettings.site_logo_small_dark_url;
+          let darkMedia = "(prefers-color-scheme: dark)";
+          if (
+            session.defaultColorSchemeIsDark ||
+            interfaceColor.darkModeForced
+          ) {
+            darkMedia = "all";
+          } else if (
+            !session.darkModeAvailable ||
+            interfaceColor.lightModeForced
+          ) {
+            darkMedia = "none";
+          }
+
+          const source = darkLogo
+            ? `<source srcset="${escape(getURLWithCDN(darkLogo))}" media="${darkMedia}">`
+            : "";
+
+          return `<picture class="d-icon w-general-nav-logo" aria-hidden="true">${source}<img src="${escape(getURLWithCDN(logo))}" alt=""></picture>`;
+        },
+      });
+
       panel.sections = panel.sections.map((Section) => {
         if (new Section().name !== "general-nav") {
           return Section;
@@ -26,7 +63,9 @@ export default {
 
         return class extends Section {
           get actionsIcon() {
-            return "far-note-sticky";
+            return siteSettings.site_logo_small_url
+              ? logoIcon
+              : "far-note-sticky";
           }
 
           get actions() {

@@ -8,7 +8,7 @@
   --d-sidebar-background: transparent;
   --d-sidebar-admin-background: transparent;
   --d-sidebar-highlight-background: light-dark(
-    var(--tertiary-high),
+    var(--tertiary-medium),
     var(--primary-very-low)
   );
   --d-sidebar-highlight-color: var(--primary);
@@ -17,10 +17,10 @@
   --d-sidebar-link-color: var(--primary);
   --d-sidebar-link-icon-color: var(--primary);
   --d-sidebar-active-background: light-dark(
-    var(--tertiary-high),
+    var(--primary),
     var(--primary-very-low)
   );
-  --d-sidebar-active-color: var(--primary);
+  --d-sidebar-active-color: var(--secondary);
 }
 
 // Mobile
@@ -97,8 +97,10 @@
   &[data-section-name="general-nav"] {
     --d-sidebar-vertical-gap: 0;
     margin-top: var(--space-2);
-    border-radius: var(--d-border-radius);
+    border-radius: var(--space-5);
     transition: background-color 0.2s ease;
+    padding-block: 0 !important;
+    border: 1px solid var(--primary);
 
     &:hover,
     &.active {
@@ -150,10 +152,40 @@
         opacity: 1;
       }
 
+      .w-general-nav-logo {
+        display: inline-flex;
+        width: var(--space-4);
+        height: var(--space-4);
+        border: 1px solid var(--w-box-shadow-color);
+        border-radius: var(--w-border-radius-full);
+        box-shadow: 1px 1px 0 var(--w-box-shadow-color);
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+      }
+
       .sidebar-section-header-text picture {
         display: none;
       }
     }
+  }
+}
+
+body.w-sidebar-forum-active .sidebar-section[data-section-name="forum"],
+body.w-sidebar-general-nav-active
+  .sidebar-section[data-section-name="general-nav"] {
+  .sidebar-section-header-wrapper {
+    --d-sidebar-header-color: var(--d-sidebar-active-color);
+    --d-sidebar-header-icon-color: var(--d-sidebar-active-color);
+    background-color: var(--d-sidebar-active-background);
+    border-radius: var(--w-border-radius-full);
+  }
+
+  .sidebar-section-header {
+    font-weight: var(--d-sidebar-active-font-weight);
   }
 }
 
@@ -163,6 +195,7 @@
     0.5em + var(--font-down-1) +
       var(--d-sidebar-section-link-prefix-margin-right)
   ) !important;
+  padding-block: var(--space-1);
 
   .sidebar-section-link {
     background-color: transparent;
@@ -202,7 +235,7 @@
   }
 }
 
-body:not(.zlb-community-sidebar-restricted) {
+body:not(.zlb-community-sidebar-restricted, .has-full-page-chat) {
   #d-sidebar .w-legal-links {
     display: none;
   }
