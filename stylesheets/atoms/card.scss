@@ -80,6 +80,16 @@
     color: var(--primary);
   }
 
+  &__welcome {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  &__welcome-label {
+    font-size: var(--font-down-1);
+  }
+
   .zlb-community-card__title {
     padding-inline-end: calc(var(--font-down-2-rem) + var(--space-2));
   }

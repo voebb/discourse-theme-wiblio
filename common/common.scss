@@ -56,7 +56,6 @@
 @use "organisms/category-boxes";
 @use "organisms/composer";
 @use "organisms/editor";
-@use "organisms/grid";
 @use "organisms/group-members";
 @use "organisms/header-lobby";
 @use "organisms/list-controls";
@@ -70,6 +69,7 @@
 // Templates
 @use "templates/calendar";
 @use "templates/chat";
+@use "templates/dashboard";
 @use "templates/group";
 @use "templates/lobby";
 @use "templates/not-found";

@@ -75,8 +75,9 @@ See [component extraction and installation](docs/theme-components.md).
 
 Dashboard topic cards use the same full-card click behavior as forum topic lists.
 Links and controls within each card keep their individual actions. Pinned topics
-use `dashboard-pinned-topic-card.gjs` with the shared community card styling and
-only the topic title. The title link covers the whole card and has a visible
+use `dashboard-pinned-topic-card.gjs` with the shared community card styling, a
+waving-hand emoji and small translated welcome label above the topic title.
+The title link covers the whole card and has a visible
 keyboard focus outline. It shows the same navigation arrow on hover, keyboard
 focus, and touch devices as the events and forum cards. No other icons, excerpts,
 or metadata are rendered.
