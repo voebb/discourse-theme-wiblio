@@ -90,7 +90,7 @@
 }
 
 .categories-wrapper {
-  .badge-category__wrapper {
+  .badge-category__wrapper:not(.w-community-topic-category__badge) {
     display: none;
   }
 }

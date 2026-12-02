@@ -2,11 +2,21 @@
   --zlb-expander-gap: var(--space-3);
   --zlb-expander-padding: var(--space-3);
   border-color: var(--w-box-shadow-color);
-  border-radius: var(--d-border-radius);
   background-color: transparent;
-  box-shadow: 4px 4px var(--w-box-shadow-color);
   transition: background-color 0.2s ease;
   overflow: hidden;
+
+  &:has(> .zlb-community-expander__summary:hover) {
+    border-color: var(--content-border-color-hover);
+  }
+
+  &:not([open]) {
+    border-radius: var(--w-border-radius-full);
+
+    .zlb-community-expander__summary {
+      border-color: transparent;
+    }
+  }
 
   .zlb-community-expander__title {
     font-size: var(--font-0);
@@ -20,6 +30,7 @@
 
     &:hover {
       background-color: var(--d-hover);
+      border-color: var(--content-border-color-hover);
     }
 
     .w-forum-category-reset:hover {

@@ -96,12 +96,21 @@ The clear-selection action also appears after the last category badge in the
 breadcrumbs. Both clear-selection chips use the inactive filter style and appear
 only when a subcategory is selected.
 
-Community topic pages show only the topic’s direct category in `.topic-category`
-and below the title in the header, without its ancestors, via
-`community-topic-category.gjs`.
+Community topic pages show the community main category and, when applicable, the
+topic's subcategory in `.topic-category` and below the title in the header.
+`community-topic-category.gjs` replaces `topic-category-wrapper` and
+`header-categories-wrapper`, omitting ancestors above the community while retaining
+topic tags, featured links, and the `topic-category` outlet. `badge-category.scss`
+keeps these community badges visible in the compact header.
 
 The "New" navigation tab is hidden on community forum category pages via
 `list-controls.scss`; direct URLs remain accessible.
+
+On group pages, `group-owner-navigation.js` and `templates/user.scss` show
+`.user-primary-navigation` to owners of the displayed group, admins, and global
+moderators, including on group subpages. Category moderators without group
+ownership, other members, and anonymous visitors do not see it. This changes
+navigation visibility only; server permissions still apply.
 
 Community topic-list filters use segmented navigation styled in
 `list-controls.scss`. `community-topic-navigation.js` keeps the links visible on

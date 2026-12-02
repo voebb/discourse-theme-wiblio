@@ -22,6 +22,10 @@
   }
 }
 
-body.hide-members-group-navigation .user-primary-navigation {
-  display: initial;
+.group .user-primary-navigation {
+  display: none;
+}
+
+body.w-group-owner-navigation .group .user-primary-navigation {
+  display: flex;
 }
