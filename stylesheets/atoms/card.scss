@@ -5,15 +5,11 @@
 .w-community-card {
   position: relative;
   isolation: isolate;
+}
 
-  // Keep individual destinations above the card-wide link.
-  .zlb-community-card__content :is(a, button) {
-    position: relative;
-    z-index: 1;
-  }
-
+:is(.zlb-community-card.--linked, .w-community-card) {
   &:focus-within
-    :is(.w-community-card-link, .w-dashboard-pinned-topic__link)
+    :is(.zlb-community-card__link, .w-dashboard-pinned-topic__link)
     .d-icon {
     opacity: 1;
     transform: translateX(0);
@@ -21,17 +17,14 @@
 
   html.discourse-no-touch
     &:hover
-    :is(.w-community-card-link, .w-dashboard-pinned-topic__link)
+    :is(.zlb-community-card__link, .w-dashboard-pinned-topic__link)
     .d-icon {
     opacity: 1;
     transform: translateX(0);
   }
 }
 
-.w-community-card-link {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
+.zlb-community-card__link {
   color: var(--tertiary);
 
   &:focus-visible {
@@ -40,11 +33,8 @@
   }
 }
 
-:is(.w-community-card-link, .w-dashboard-pinned-topic__link) {
+:is(.zlb-community-card__link, .w-dashboard-pinned-topic__link) {
   .d-icon {
-    position: absolute;
-    inset-block-start: var(--zlb-card-padding);
-    inset-inline-end: var(--zlb-card-padding);
     font-size: var(--font-down-2-rem);
     color: var(--tertiary);
     opacity: 0;
@@ -100,6 +90,12 @@
       color: inherit;
     }
     overflow-wrap: anywhere;
+
+    .d-icon {
+      position: absolute;
+      inset-block-start: var(--zlb-card-padding);
+      inset-inline-end: var(--zlb-card-padding);
+    }
 
     &::after {
       content: "";

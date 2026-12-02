@@ -57,11 +57,11 @@ The sidebar footer shows legal links in community contexts and full-page chat.
 `sidebar.scss` uses the `has-full-page-chat` body class to keep them visible when
 chat is opened outside a community context.
 
-The dashboard events and forum cards have full-card navigation links, added
-by `community-card-links.js` and styled with `.w-community-card-link`. Individual
-event and subcategory links stay independently clickable above the card link.
-The top-corner arrow slides in on hover or keyboard focus, stays visible on touch
-devices, and respects reduced motion.
+The Wiblio plugin renders the dashboard topic-list heading and the full-card
+navigation links for events and the forum. Individual event and subcategory
+links stay independently clickable above the card link. The theme styles the
+arrow in `stylesheets/atoms/card.scss`. It slides in on hover or keyboard
+focus, stays visible on touch devices, and respects reduced motion.
 
 The event popover's hover behavior lives in `wiblio-calendar-event-hover`.
 Calendar colors, event badges, toolbar layout, and `calendar-event-colors.js`
