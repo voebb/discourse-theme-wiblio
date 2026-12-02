@@ -7,6 +7,22 @@
     left: 0;
     height: 6px;
     width: 100%;
-    background-color: var(--w-html-background);
+    background: linear-gradient(
+      to right,
+      var(--w-html-background) 30%,
+      var(--d-content-background) 40% 96%,
+      var(--w-html-background) 99%
+    );
+  }
+}
+
+@include viewport.until(sm) {
+  .ios-pwa-fix {
+    background: linear-gradient(
+      to right,
+      var(--w-html-background) 50%,
+      var(--d-content-background) 60% 97%,
+      var(--w-html-background) 99%
+    );
   }
 }

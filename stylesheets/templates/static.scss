@@ -1,4 +1,5 @@
 @use "lib/viewport";
+@use "_design-tokens/mixins";
 
 body.login-page,
 body.invite-page,
@@ -78,8 +79,14 @@ body.signup-page {
         padding: 0;
         border: 0;
 
+        .site-logo {
+          box-shadow: 6px 6px var(--w-box-shadow-color);
+          border: 2px solid var(--w-box-shadow-color);
+          border-radius: calc(var(--w-border-radius-lg) * 2);
+        }
+
         img {
-          min-width: 15rem;
+          min-width: 14rem;
         }
       }
     }

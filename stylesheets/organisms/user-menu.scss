@@ -1,10 +1,18 @@
-.user-menu {
+.user-menu,
+.user-menu.revamped {
   .quick-access-panel li:hover,
   .user-notifications-list li:hover {
     background-color: var(--primary-very-low);
   }
 
-  .tabs-list .d-icon {
-    color: var(--primary) !important;
+  .tabs-list .btn .d-icon {
+    color: var(--primary);
   }
+}
+
+.wiblio-neutral-palette
+  .user-menu
+  li.notification.unread
+  .icon-avatar__icon-wrapper {
+  background-color: var(--highlight);
 }

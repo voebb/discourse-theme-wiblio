@@ -85,12 +85,12 @@ $button-heights: (
 
 @mixin link-highlight {
   @include link;
-  color: var(--highlight-high);
-  background-color: var(--highlight-low);
+  color: var(--primary-high);
+  background-color: transparent;
 
   &:hover {
-    color: var(--highlight-high);
-    background-color: var(--highlight-medium);
+    color: var(--primary-high);
+    background-color: var(--primary-low-mid);
   }
 
   &:disabled {

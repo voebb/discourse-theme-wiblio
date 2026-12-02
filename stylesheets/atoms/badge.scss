@@ -1,11 +1,35 @@
+:root {
+  --d-sidebar-link-badge-color: light-dark(
+    oklch(from var(--highlight) calc(l * 0.8) calc(c * 1.1) h),
+    oklch(from var(--highlight) calc(l * 0.9) calc(c * 1.1) h)
+  );
+  --d-sidebar-suffix-color: var(--d-sidebar-link-badge-color);
+  --d-token-color-background-accent-subler: var(
+    var(--d-sidebar-link-badge-color)
+  );
+}
+
 .badge-notification,
 .chat-channel-unread-indicator,
-.c-unread-indicator {
-  background: linear-gradient(
-    to right bottom,
-    var(--tertiary),
-    var(--success)
-  ) !important;
+.c-unread-indicator,
+.user-menu.show-avatars li.notification.unread .icon-avatar__icon-wrapper {
+  background-color: var(--d-sidebar-link-badge-color) !important;
+}
+
+.user-menu.show-avatars li.reviewable.pending .icon-avatar__icon-wrapper {
+  background-color: var(--danger) !important;
+}
+
+.user-menu.show-avatars li.notification a .icon-avatar__icon-wrapper {
+  background-color: var(--primary-low-mid) !important;
+}
+
+.sidebar-section-link-content-badge.icon.urgent svg {
+  color: inherit;
+}
+
+.admin-sidebar-nav-link__dot .d-icon {
+  color: var(--d-sidebar-link-badge-color);
 }
 
 .topic-post-badges .badge-notification {
@@ -13,7 +37,7 @@
   color: var(--primary-very-low) !important;
 
   &::before {
-    background-color: var(--success);
+    background-color: var(--d-sidebar-link-badge-color);
   }
 }
 

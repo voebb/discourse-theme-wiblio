@@ -38,7 +38,7 @@ html {
   }
 
   &:has(> body.static-tos, > body.static-privacy, > body.static-imprint) {
-    background-color: var(--highlight);
+    --w-html-background: light-dark(var(--highlight), var(--highlight-low));
   }
 }
 

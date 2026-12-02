@@ -1,8 +1,12 @@
 :root {
-  // custom
+  // Wiblio custom
   --w-html-background: light-dark(
     var(--tertiary-300),
-    oklch(from var(--tertiary) calc(l * 0.15) calc(c * 0.7) h)
+    oklch(from var(--tertiary) calc(l * 0.25) calc(c * 0.7) h)
+  );
+  --w-nav-background-hover: light-dark(
+    oklch(from var(--w-html-background) calc(l * 0.9) c h),
+    oklch(from var(--w-html-background) calc(l * 1.4) c h)
   );
   --w-box-shadow-color: light-dark(var(--primary), var(--primary-medium));
   --w-overlay: oklch(from var(--secondary) l c h / 0.8);
@@ -13,7 +17,7 @@
   --w-hover-neutral: light-dark(var(--primary-low), transparent);
   --w-secondary-soft: light-dark(var(--primary), var(--primary-very-high));
 
-  // general
+  // General
   --d-hover: var(--tertiary-low-mid);
   --d-selected: var(--tertiary-very-low);
   --d-selected-hover: var(--tertiary-medium);
@@ -25,34 +29,31 @@
   --content-border-color: var(--primary-low-mid);
   --content-border-color-hover: var(--tertiary-high);
 
-  // primary
+  // Primary
   --primary-very-low: light-dark(#fafafa, #383838);
   --primary-low: light-dark(#f5f5f5, #515151);
   --primary-low-mid: light-dark(#e6e6e6, #6e6e6e);
 
-  // tertiary
+  // Tertiary
   --tertiary-very-low: var(--tertiary-50);
   --tertiary-low: var(--tertiary-100);
   --tertiary-low-mid: var(--tertiary-200);
   --tertiary-medium: var(--tertiary-600);
   --tertiary-high: var(--tertiary-900);
 
-  // quaternary
+  // Quaternary
   --quaternary-high: light-dark(
     oklch(from var(--quaternary) calc(l * 0.6) c h),
     oklch(from var(--quaternary) calc(l * 0.8) c h)
   );
 
-  // danger & success
+  // Danger & success
   --danger-hover: light-dark(
     oklch(from var(--danger) calc(l * 0.8) calc(c * 1.1) h),
     oklch(from var(--danger) calc(0.8 + l * 0.24) calc(c * 1.7) h)
   );
 }
 
-// :root.wiblio-neutral-palette {
-//   --w-html-background: light-dark(
-//     var(--primary-low),
-//     oklch(from var(--tertiary) calc(l * 0.15) calc(c * 0.7) h)
-//   );
-// }
+:root.wiblio-neutral-palette {
+  --w-html-background: var(--primary-low);
+}
