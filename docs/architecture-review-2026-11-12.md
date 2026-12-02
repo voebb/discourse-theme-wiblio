@@ -92,8 +92,8 @@ that existing CI, browser checks, or security regression tests passed.
 ## Follow-up: component candidates, 2026-11-13
 
 The draft confirmation and calendar event hover behavior have been extracted into
-two separate theme components: `themes/topic-draft-confirmation` and
-`themes/calendar-event-hover`. See [installation and ownership](theme-components.md)
+two separate theme components: `themes/wiblio-topic-draft-confirmation` and
+`themes/wiblio-calendar-event-hover`. See [installation and ownership](theme-components.md)
 for the transition from Wiblio's inline implementation.
 
 - Draft confirmation should own its composer extension, modal, translations,

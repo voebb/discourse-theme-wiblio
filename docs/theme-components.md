@@ -1,46 +1,31 @@
-# Extracted behavior components
+# Wiblio theme components
 
-On 2026-11-13 the new-topic draft confirmation and calendar event hover behavior
-were extracted into two standalone Discourse theme components:
+Discourse installs and attaches the Git repositories listed in Wiblio's
+`about.json` on a fresh install. Each listed repository must be accessible to the
+Discourse server and have a default branch with `component: true` in `about.json`.
 
-| Component                  | Local source                      | Dependency                            |
-| -------------------------- | --------------------------------- | ------------------------------------- |
-| `topic-draft-confirmation` | `themes/topic-draft-confirmation` | Discourse core                        |
-| `calendar-event-hover`     | `themes/calendar-event-hover`     | `discourse-calendar` with post events |
-
-Both packages contain `about.json` with `component: true`, an MIT license,
-development lint configuration, a CI workflow, and browser tests. They can be
-attached to Foundation or Wiblio independently. Disabling one component does not
-disable the other feature.
+| Component                                                                                     | Site prerequisite                     |
+| --------------------------------------------------------------------------------------------- | ------------------------------------- |
+| [`wiblio-calendar-event-hover`](https://github.com/voebb/wiblio-calendar-event-hover)         | `discourse-calendar` with post events |
+| [`wiblio-chat-bubbles`](https://github.com/voebb/wiblio-chat-bubbles)                         | Discourse Chat                        |
+| [`wiblio-composer-improvements`](https://github.com/voebb/wiblio-composer-improvements)       |                                       |
+| [`wiblio-status-update`](https://github.com/voebb/wiblio-status-update)                       | `enable_user_status`                  |
+| [`wiblio-topic-draft-confirmation`](https://github.com/voebb/wiblio-topic-draft-confirmation) |                                       |
 
 ## Upgrade and local installation
 
-Install both components and attach them to Wiblio as part of the theme update.
-Wiblio no longer contains the old implementations. Keep the removal and attachment
-together to retain the existing behavior, and do not leave copies in the parent
-theme after attaching the components.
+For existing Wiblio installations, check the included components in the admin
+interface after updating and attach any that are missing. Keep the draft and
+hover components attached to retain those features after updating the parent
+theme. When switching previously imported components to their prefixed names,
+update the existing installations or replace their attachments so each feature
+is loaded once.
 
-For local development, run `discourse_theme watch .` in each component directory,
-create a component, and attach it to Wiblio in the admin interface. For another
-installation, upload a component archive via the theme/component admin interface
-and attach it to the intended parent theme.
-
-The new components are not published to remote repositories yet. Wiblio's
-`about.json` therefore does not declare placeholder repository URLs. Once actual
-repositories are published, their URLs can be added to `components`. Existing
-installations still need their included components checked after updating.
-
-The local Discourse instance has `topic-draft-confirmation` (ID 4) and
-`calendar-event-hover` (ID 5) attached to Wiblio (ID 1). Existing attached
-components were retained. These IDs are specific to this development instance.
-Installation archives are generated under `tmp/theme-components/` at the
-Discourse root:
-
-- `topic-draft-confirmation.tar.gz`
-- `calendar-event-hover.tar.gz`
-
-These archives exclude Git metadata, `node_modules`, and local development
-credentials. Rebuild them after changing component source files.
+For local development, run `discourse_theme watch .` from the component
+directory and select the installed component to update it in place. To install
+a component without a remote repository, upload its archive via the admin
+interface and attach it to Wiblio. Build the archive from the current source
+without Git metadata, `node_modules`, or local credentials.
 
 ## Ownership
 
@@ -123,6 +108,3 @@ an unmodified core checkout or every supported Discourse version.
   is incompatible with the components' ESLint 9 lint configuration. The scoped
   component checks above use their own pinned toolchain and pass. No core lint
   configuration was changed as part of this extraction.
-
-The CI workflows are prepared but have not run on a remote repository. The
-existing MessageBus workaround and unrelated release findings remain separate.

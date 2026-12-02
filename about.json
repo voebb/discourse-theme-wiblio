@@ -7,7 +7,13 @@
   "theme_version": "2.0.0-rc.1",
   "minimum_discourse_version": null,
   "maximum_discourse_version": null,
-  "components": ["https://github.com/voebb/wiblio-chat-bubbles"],
+  "components": [
+    "https://github.com/voebb/wiblio-calendar-event-hover",
+    "https://github.com/voebb/wiblio-chat-bubbles",
+    "https://github.com/voebb/wiblio-composer-improvements",
+    "https://github.com/voebb/wiblio-status-update",
+    "https://github.com/voebb/wiblio-topic-draft-confirmation"
+  ],
   "tests": {
     "requiredPlugins": ["chat", "git@github.com:bitcrowd/zlb-community.git"]
   },

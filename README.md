@@ -25,26 +25,22 @@ palettes. `color-palette-selector.gjs` registers the header menu;
 `wiblio-color-palettes.js` identifies the active theme's palettes and marks Neutral
 for its light gray page background in `color-mappings.scss`.
 
-The save/discard/continue dialog for unfinished new topics lives in the separate
-`topic-draft-confirmation` theme component in `themes/topic-draft-confirmation`.
-Install and attach that component to Wiblio to retain the dialog after updating.
-Its initializer, modal, translations, and tests are no longer shipped by Wiblio.
-See [component extraction and installation](docs/theme-components.md).
+The save/discard/continue dialog for unfinished new topics lives in
+`wiblio-topic-draft-confirmation`. See the
+[component installation guide](docs/theme-components.md) for setup.
 Theme tests declare Chat and zlb-community as dependencies in `about.json` for
 the existing chat connector and sidebar initializer ordering.
 
-Chat bubbles, chat controls, and message separators live in the separate
-`wiblio-chat-bubbles` theme component, declared in `about.json` under `components`.
-Discourse installs and attaches it when installing Wiblio with component
-installation enabled. The component repository must be accessible to the
-Discourse server during installation.
+Discourse installs and attaches the components listed in `about.json` when
+installing Wiblio. The bundle includes calendar hover previews, chat styling,
+composer shortcuts, status shortcuts and history, and the draft confirmation
+dialog. The Discourse server must be able to clone each listed repository.
 
 When upgrading an existing Wiblio installation or syncing with
 `discourse_theme watch`, check Wiblio's included components in the admin interface.
-If missing, install `https://github.com/voebb/wiblio-chat-bubbles` as a theme
-component and attach it to Wiblio. A normal theme update does not guarantee that
-new component dependencies are installed. Administrators can still detach the
-component; the dependency declaration does not enforce a permanent attachment.
+Install and attach any missing components. A normal theme update does not fetch
+new component dependencies. See the [component installation guide](docs/theme-components.md)
+for the full list and site prerequisites.
 
 The component also supports Foundation independently; see its
 [README](https://github.com/voebb/wiblio-chat-bubbles#readme) for setup and styling
@@ -67,11 +63,9 @@ event and subcategory links stay independently clickable above the card link.
 The top-corner arrow slides in on hover or keyboard focus, stays visible on touch
 devices, and respects reduced motion.
 
-The calendar event hover popover lives in the separate `calendar-event-hover`
-theme component in `themes/calendar-event-hover`. Install and attach that
-component to Wiblio to retain hover opening and delayed closing. Calendar colors,
-event badges, toolbar layout, and `calendar-event-colors.js` remain in Wiblio.
-See [component extraction and installation](docs/theme-components.md).
+The event popover's hover behavior lives in `wiblio-calendar-event-hover`.
+Calendar colors, event badges, toolbar layout, and `calendar-event-colors.js`
+remain in Wiblio.
 
 Dashboard topic cards use the same full-card click behavior as forum topic lists.
 Links and controls within each card keep their individual actions. Pinned topics
