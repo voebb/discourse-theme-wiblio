@@ -7,13 +7,6 @@ en:
   back_to_top: "Back to top"
   back_to_community: "Community"
   hot_nav_label: "Most discussed"
-  topic_draft:
-    title: "Save draft?"
-    message: "Would you like to save this topic as a draft and continue writing later?"
-    save: "Save draft"
-    discard: "Discard"
-    continue: "Continue writing"
-    save_failed: "The draft could not be saved. Please try again."
   tos: "Terms"
   privacy: "Privacy"
   imprint: "Imprint"

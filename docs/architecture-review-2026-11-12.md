@@ -88,3 +88,28 @@ One adjacent backend finding warrants a targeted permission test:
 
 This review changes documentation only. It does not approve a release or claim
 that existing CI, browser checks, or security regression tests passed.
+
+## Follow-up: component candidates, 2026-11-13
+
+The draft confirmation and calendar event hover behavior have been extracted into
+two separate theme components: `themes/topic-draft-confirmation` and
+`themes/calendar-event-hover`. See [installation and ownership](theme-components.md)
+for the transition from Wiblio's inline implementation.
+
+- Draft confirmation should own its composer extension, modal, translations,
+  and acceptance tests. It should work with Foundation independently of Wiblio,
+  retaining the current new-topic-only scope. The component still depends on
+  composer internals and requires compatibility checks after core updates.
+- Calendar event hover should own opening the existing event popover on mouse
+  entry and closing it after the pointer leaves both the event and popover.
+  The current implementation extends the `full-calendar` component supplied by
+  `discourse-calendar`; it does not depend directly on zlb-community or Wiblio
+  design tokens. Preserve click, touch, and keyboard behavior, handle the absence
+  of the calendar plugin, and verify cleanup and rapid movement between events.
+- Calendar colors, event badge styling, toolbar layout, and
+  `calendar-event-colors.js` belong to Wiblio's visual integration and should
+  remain outside the hover component.
+
+Independent components allow each feature to be tested, disabled, and reused
+separately. They add packaging and release overhead without reducing the
+underlying private-API coupling or creating a security boundary.

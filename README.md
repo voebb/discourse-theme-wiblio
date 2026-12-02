@@ -25,14 +25,11 @@ palettes. `color-palette-selector.gjs` registers the header menu;
 `wiblio-color-palettes.js` identifies the active theme's palettes and marks Neutral
 for its light gray page background in `color-mappings.scss`.
 
-Closing or cancelling a new topic with content opens a theme-owned dialog offering
-to save the draft, discard it, or continue writing. Dismissing the dialog keeps the
-editor open. Saving waits for any pending autosave and the final save before
-closing; a failed save or deletion keeps the editor content available for retry.
-The extension lives in `pre-initializers/topic-draft-confirmation.js` and
-`components/modal/topic-draft.gjs`. Replies, edits, private messages, minimization,
-and background autosaving retain the core behavior. Reloading or closing the
-browser tab uses Discourse's existing draft handling, without this dialog.
+The save/discard/continue dialog for unfinished new topics lives in the separate
+`topic-draft-confirmation` theme component in `themes/topic-draft-confirmation`.
+Install and attach that component to Wiblio to retain the dialog after updating.
+Its initializer, modal, translations, and tests are no longer shipped by Wiblio.
+See [component extraction and installation](docs/theme-components.md).
 Theme tests declare Chat and zlb-community as dependencies in `about.json` for
 the existing chat connector and sidebar initializer ordering.
 
@@ -66,6 +63,12 @@ by `community-card-links.js` and styled with `.w-community-card-link`. Individua
 event and subcategory links stay independently clickable above the card link.
 The top-corner arrow slides in on hover or keyboard focus, stays visible on touch
 devices, and respects reduced motion.
+
+The calendar event hover popover lives in the separate `calendar-event-hover`
+theme component in `themes/calendar-event-hover`. Install and attach that
+component to Wiblio to retain hover opening and delayed closing. Calendar colors,
+event badges, toolbar layout, and `calendar-event-colors.js` remain in Wiblio.
+See [component extraction and installation](docs/theme-components.md).
 
 Dashboard topic cards use the same full-card click behavior as forum topic lists.
 Links and controls within each card keep their individual actions. Pinned topics
