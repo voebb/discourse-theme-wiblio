@@ -9,6 +9,7 @@
   $title_font_family_bold: $gt_pressura_bold,
   $title_font_family_black: $gt_pressura_black
 );
+@use "_base/hide-about";
 @use "_base/html" with (
   $shape_image_url: $rhomb,
   $bg_image_url: $bg
