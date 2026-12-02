@@ -50,8 +50,12 @@
   }
 }
 
-.fc-daygrid-event {
+.fc-daygrid-dot-event {
   border-radius: var(--w-border-radius-full);
+
+  .fc-daygrid-event-dot {
+    display: none;
+  }
 }
 
 .fc-toolbar-title {
