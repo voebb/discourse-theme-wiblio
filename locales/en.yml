@@ -1,4 +1,9 @@
 en:
+  chat_direct_messages: "Chats"
+  chat_join_channel: "Join channel"
+  chat_new: "New chat"
+  sidebar_category_activity: "New topics or unread replies"
+  sidebar_new_topic: "New post"
   neutral_palette: "Neutral"
   bulk_clear_all: "Clear all"
   clear_category_selection: "Clear selection"

@@ -5,10 +5,7 @@
   --d-header-icon-color--hover: var(--primary);
   --d-header-icon-color--active: var(--primary);
   --w-header-icon-background: var(--d-content-background);
-  --d-header-icon-background--hover: light-dark(
-    var(--w-html-background),
-    var(--d-hover)
-  );
+  --d-header-icon-background--hover: var(--w-nav-background-hover);
   --w-header-button-size: 2.5rem;
   --d-logo-height: var(--w-header-button-size);
 }
@@ -43,9 +40,9 @@ body.scrolled {
 .btn-sidebar-toggle,
 .d-header-icons .btn.icon,
 .d-header-icons .language-switcher .language-switcher-trigger,
-#site-logo {
+#site-logo,
+.login-button {
   box-sizing: border-box !important;
-  width: var(--w-header-button-size);
   margin-top: 0;
 
   &:hover {
@@ -75,12 +72,5 @@ body.scrolled {
 
   &:hover {
     filter: brightness(120%) saturate(150%);
-  }
-}
-
-// Login button on static
-.login-button {
-  &:hover {
-    margin-block-start: -2px;
   }
 }

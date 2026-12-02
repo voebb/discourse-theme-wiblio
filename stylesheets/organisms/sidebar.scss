@@ -1,242 +1,337 @@
 @use "lib/viewport";
+@use "_design-tokens/mixins";
 
 :root,
 :where(.uc-modernize-foundation-theme) {
   --d-sidebar-row-horizontal-padding: var(--space-2);
-  --d-sidebar-vertical-gap: var(--space-1);
+  --d-sidebar-vertical-gap: 0;
   --d-sidebar-link-color-hover: var(--primary);
   --d-sidebar-background: transparent;
   --d-sidebar-admin-background: transparent;
-  --d-sidebar-highlight-background: light-dark(
-    var(--tertiary-medium),
-    var(--primary-very-low)
-  );
+  --d-sidebar-highlight-background: var(--w-nav-background-hover);
   --d-sidebar-highlight-color: var(--primary);
   --d-sidebar-header-color: var(--primary);
   --d-sidebar-header-icon-color: var(--primary);
   --d-sidebar-link-color: var(--primary);
   --d-sidebar-link-icon-color: var(--primary);
-  --d-sidebar-active-background: light-dark(
-    var(--primary),
-    var(--primary-very-low)
-  );
+  --d-sidebar-active-background: var(--w-box-shadow-color);
   --d-sidebar-active-color: var(--secondary);
+  --d-sidebar-section-border-color: transparent;
+  --d-sidebar-footer-fade: transparent;
 }
 
-// Mobile
-.hamburger-panel .menu-panel {
-  --d-sidebar-footer-fade: var(--primary-very-low);
-  background-color: var(--primary-very-low);
-  border-color: var(--content-border-color);
-  padding-top: var(--space-10);
-
-  .panel-body-contents {
-    height: 100%;
-  }
-
-  .sidebar-hamburger-dropdown {
-    height: 100%;
-    display: flex;
-    flex-flow: column nowrap;
-    justify-content: space-between;
-  }
-
-  .sidebar-section-content {
-    display: flex !important;
-    flex-flow: column nowrap;
-  }
-
-  .sidebar-section-link-wrapper {
-    // Keep room for the focus outline.
-    padding: 2px;
-
-    .sidebar-section-link {
-      &:focus {
-        outline: 2px solid var(--primary);
-      }
-
-      &.active {
-        background-color: light-dark(
-          var(--primary-low-mid),
-          var(--primary-low-mid)
-        ) !important;
-      }
-    }
-  }
-
-  .w-legal-links li {
-    background-color: transparent !important;
-  }
-}
-
-// Desktop
-.sidebar-container {
+#d-sidebar,
+.menu-panel {
   border-right: 0 !important;
-}
 
-.sidebar-section-link,
-.sidebar-section-header-wrapper {
-  &:focus {
-    outline: 2px solid var(--primary);
-  }
+  .sidebar-sections {
+    &.admin-panel {
+      --d-sidebar-active-background: var(--w-box-shadow-color) !important;
 
-  &:hover {
-    font-weight: 600;
-  }
-}
-
-.sidebar-section-link {
-  transition: var(--d-button-transition);
-  border-radius: var(--w-border-radius-full) !important;
-}
-
-.sidebar-section {
-  border-color: transparent;
-
-  &[data-section-name="forum"],
-  &[data-section-name="general-nav"] {
-    --d-sidebar-vertical-gap: 0;
-    margin-top: var(--space-2);
-    border-radius: var(--space-5);
-    transition: background-color 0.2s ease;
-    padding-block: 0 !important;
-    border: 1px solid var(--primary);
-
-    &:hover,
-    &.active {
-      background-color: var(--d-sidebar-highlight-background) !important;
-    }
-
-    .sidebar-section-link {
-      &:hover {
-        background-color: transparent;
-        color: var(---background-hover-dark);
+      .sidebar-search__shortcut-hint {
+        white-space: nowrap; // Discourse issue
       }
     }
 
-    .sidebar-section-header-wrapper {
-      &:focus-within {
-        background-color: transparent;
-      }
-    }
+    &:not(.admin-panel) {
+      .sidebar-section {
+        margin-block: var(--space-3);
+        padding-block: 0;
+        min-height: var(--d-sidebar-row-height);
 
-    .sidebar-section-header-button {
-      position: relative;
-      z-index: 1;
-      width: 70%;
-      text-align: start;
-    }
+        &[data-section-name="community-nav"] {
+          --d-sidebar-vertical-gap: var(--space-1);
+          margin-block-start: 0;
+        }
 
-    .sidebar-section-header-collapsable {
-      margin-left: calc(
-        -70% + var(--font-down-1) +
-          var(--d-sidebar-section-link-prefix-margin-right)
-      );
-      text-transform: initial;
-      font-size: initial;
-      letter-spacing: initial;
-      font-weight: initial;
+        &:is(
+          [data-section-name="forum"],
+          [data-section-name="general-nav"],
+          [data-section-name="categories"],
+          [data-section-name="chat-channels"],
+          [data-section-name="chat-dms"]
+        ) {
+          border: 1px solid var(--w-box-shadow-color);
+          border-radius: var(--w-border-radius-lg);
+          overflow: hidden;
+          box-shadow: 2px 2px 0 var(--w-box-shadow-color);
 
-      &:active,
-      &:focus {
-        background-color: transparent;
-      }
-    }
+          .sidebar-section-link {
+            border-radius: 0;
+          }
+        }
 
-    &[data-section-name="general-nav"] {
-      .sidebar-section-header-wrapper {
-        flex-direction: row-reverse;
-      }
+        // Position label
+        &[data-section-name="forum"],
+        &[data-section-name="general-nav"] {
+          .sidebar-section-header-collapsable {
+            height: 100%;
+            margin-left: calc(
+              -70% + var(--font-down-1) +
+                var(--d-sidebar-section-link-prefix-margin-right)
+            );
+          }
 
-      .sidebar-section-header-button {
-        opacity: 1;
-      }
+          .sidebar-section-header-button {
+            height: 100%;
+          }
+        }
 
-      .w-general-nav-logo {
-        display: inline-flex;
-        width: var(--space-4);
-        height: var(--space-4);
-        border: 1px solid var(--w-box-shadow-color);
-        border-radius: var(--w-border-radius-full);
-        box-shadow: 1px 1px 0 var(--w-box-shadow-color);
+        // Replace button with Wiblio logo
+        &[data-section-name="general-nav"] {
+          .sidebar-section-header-wrapper {
+            flex-direction: row-reverse;
+          }
 
-        img {
-          width: 100%;
-          height: 100%;
-          object-fit: contain;
+          .sidebar-section-header-text .zlb-community-sidebar__logo {
+            display: none;
+          }
+
+          .w-general-nav-logo {
+            display: inline-flex;
+            width: var(--space-4);
+            height: var(--space-4);
+            border: 1px solid var(--w-box-shadow-color);
+            border-radius: var(--w-border-radius-full);
+            box-shadow: 1px 1px 0 var(--w-box-shadow-color);
+            opacity: 1 !important;
+          }
+        }
+
+        // Reverse header button order
+        &[data-section-name="categories"],
+        &[data-section-name="chat-channels"],
+        &[data-section-name="chat-dms"] {
+          .sidebar-section-header {
+            flex-flow: row-reverse;
+            justify-content: space-between;
+          }
+        }
+
+        // Scroll
+        &[data-section-name="chat-channels"],
+        &[data-section-name="chat-dms"],
+        &[data-section-name="categories"] {
+          position: relative;
+
+          .sidebar-section-content {
+            max-height: calc(100% - var(--d-sidebar-row-height));
+            overflow-y: auto;
+            scrollbar-gutter: stable;
+          }
+        }
+
+        // Place buttons at content end
+        &[data-section-name="categories"] {
+          .sidebar-section-content {
+            padding-block-end: calc(var(--d-sidebar-row-height) * 2);
+          }
+
+          .sidebar-section-link-wrapper[data-list-item-name="all-categories"],
+          .sidebar-section-link-wrapper[data-list-item-name="configure-default-navigation-menu-categories"] {
+            position: absolute;
+            z-index: 1;
+            inset-inline: 0;
+            inset-block-end: var(--d-sidebar-row-height);
+            border-block-start: 1px solid var(--w-box-shadow-color);
+            background: var(--w-html-background);
+
+            &:hover {
+              background-color: var(--d-sidebar-highlight-background);
+            }
+          }
+
+          .sidebar-section-link-wrapper[data-list-item-name="configure-default-navigation-menu-categories"] {
+            inset-block-end: 0;
+          }
+        }
+
+        // Place button at content end
+        &[data-section-name="chat-channels"],
+        &[data-section-name="chat-dms"] {
+          max-height: 25rem;
+
+          .sidebar-section-header-button {
+            position: absolute;
+            z-index: 1;
+            inset-inline: 0;
+            inset-block-end: 0;
+            justify-content: flex-start;
+            width: 100%;
+            min-height: var(--d-sidebar-row-height);
+            padding-inline: var(--d-sidebar-row-horizontal-padding);
+            border-block-start: 1px solid var(--w-box-shadow-color);
+            border-radius: 0;
+            background-color: var(--w-html-background);
+            font-size: var(--font-0);
+
+            .discourse-no-touch & {
+              opacity: 1;
+            }
+
+            &::after {
+              content: attr(title);
+            }
+
+            .d-icon {
+              margin-inline-end: var(
+                --d-sidebar-section-link-prefix-margin-right
+              );
+            }
+          }
+
+          .sidebar-section-content {
+            max-height: calc(25rem - 2 * var(--d-sidebar-row-height));
+            padding-block-end: var(--d-sidebar-row-height);
+          }
+
+          &.sidebar-section--collapsed .sidebar-section-header-button {
+            display: none;
+          }
+        }
+
+        &-link {
+          border-radius: var(--w-border-radius-full);
+        }
+
+        &-header {
+          &-wrapper {
+            border-radius: 0;
+            border-block-end: 1px solid var(--w-box-shadow-color);
+            transition: background-color 0.2s ease;
+
+            &:hover {
+              background-color: var(--d-sidebar-highlight-background);
+            }
+          }
+
+          &-collapsable {
+            text-transform: initial;
+            font-size: initial;
+            letter-spacing: initial;
+            font-weight: initial;
+          }
+
+          &-button {
+            position: relative;
+            z-index: 1;
+            width: 70%;
+            text-align: start;
+            opacity: 1;
+          }
+
+          &-dropdown-btn {
+            opacity: 1;
+          }
+        }
+
+        .w-sidebar-category-activity {
+          flex: 0 0 auto;
+          width: var(--space-2);
+          height: var(--space-2);
+          margin-inline-start: var(--space-2);
+          border-radius: 50%;
+          background-color: var(--d-sidebar-suffix-color);
+        }
+
+        .w-sidebar-new-topic {
+          transition: var(--w-transition);
+          border-block-start: 1px solid var(--w-box-shadow-color);
+
+          &:hover {
+            background-color: var(--d-sidebar-highlight-background);
+          }
+
+          &__button.btn {
+            width: 100%;
+            justify-content: flex-start;
+            border-radius: 0;
+            color: inherit;
+            padding-inline: var(--d-sidebar-row-horizontal-padding);
+
+            .d-icon {
+              color: inherit;
+              margin-inline-end: var(
+                --d-sidebar-section-link-prefix-margin-right
+              );
+            }
+          }
+        }
+
+        &--collapsed {
+          border-radius: var(--w-border-radius-full);
+
+          .sidebar-section-header-wrapper {
+            border-block-end-width: 0;
+          }
+
+          .w-sidebar-new-topic {
+            display: none;
+          }
         }
       }
-
-      .sidebar-section-header-text picture {
-        display: none;
-      }
     }
   }
-}
 
-body.w-sidebar-forum-active .sidebar-section[data-section-name="forum"],
-body.w-sidebar-general-nav-active
-  .sidebar-section[data-section-name="general-nav"] {
-  .sidebar-section-header-wrapper {
-    --d-sidebar-header-color: var(--d-sidebar-active-color);
-    --d-sidebar-header-icon-color: var(--d-sidebar-active-color);
-    background-color: var(--d-sidebar-active-background);
-    border-radius: var(--w-border-radius-full);
-  }
-
-  .sidebar-section-header {
-    font-weight: var(--d-sidebar-active-font-weight);
-  }
-}
-
-#sidebar-section-content-forum,
-#sidebar-section-content-general-nav {
-  margin-left: calc(
-    0.5em + var(--font-down-1) +
-      var(--d-sidebar-section-link-prefix-margin-right)
-  ) !important;
-  padding-block: var(--space-1);
-
-  .sidebar-section-link {
-    background-color: transparent;
-    color: var(--primary);
+  .sidebar__panel-switch-button {
+    @include mixins.button-special(var(--space-1));
+    margin-block-end: 0;
+    background-color: light-dark(var(--w-html-background), initial);
 
     &:hover {
-      font-weight: 600;
-    }
-  }
-}
-
-.sidebar-footer-container {
-  padding: 0 !important;
-
-  @include viewport.from(sm) {
-    &::before {
-      display: none !important;
+      background-color: var(--d-sidebar-highlight-background) !important;
     }
   }
 
   .sidebar-footer-actions {
     width: 100%;
-    background-color: var(--primary-very-low);
 
-    @include viewport.from(md) {
-      background-color: transparent;
+    &-button {
+      display: none !important;
     }
+  }
 
-    .add-section,
-    &-keyboard-shortcuts {
+  body:not(
+      .zlb-community-sidebar-restricted,
+      .has-full-page-chat.w-zlb-community-chat-sidebar
+    )
+    & {
+    .sidebar-section[data-section-name="chat-channels"],
+    .sidebar-section[data-section-name="chat-dms"],
+    .sidebar-section[data-section-name="chat-search"] {
       display: none;
     }
 
     .w-legal-links {
-      padding-bottom: var(--space-2);
+      display: none;
     }
   }
 }
 
-body:not(.zlb-community-sidebar-restricted, .has-full-page-chat) {
-  #d-sidebar .w-legal-links {
-    display: none;
+// Section header active state
+body.w-sidebar-forum-active
+  #d-sidebar
+  .sidebar-section[data-section-name="forum"],
+body.w-sidebar-general-nav-active
+  #d-sidebar
+  .sidebar-section[data-section-name="general-nav"] {
+  .sidebar-section-header-wrapper {
+    --d-sidebar-header-color: var(--d-sidebar-active-color);
+    --d-sidebar-header-icon-color: var(--d-sidebar-active-color);
+    background-color: var(--d-sidebar-active-background);
+
+    &:hover {
+      --d-sidebar-header-color: initial;
+      --d-sidebar-header-icon-color: initial;
+      background-color: var(--d-sidebar-highlight-background);
+    }
+
+    .sidebar-section-header-button .w-general-nav-logo {
+      --d-sidebar-header-icon-color: var(--d-sidebar-active-color);
+    }
+
+    .sidebar-section-header-collapsable {
+      font-weight: var(--d-sidebar-active-font-weight);
+    }
   }
 }

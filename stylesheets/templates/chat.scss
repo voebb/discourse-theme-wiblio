@@ -1,0 +1,121 @@
+@use "lib/viewport";
+@use "_design-tokens/mixins";
+
+// Resets
+html.has-full-page-chat,
+html:has(body.zlb-community-lobby) {
+  background-color: var(--secondary) !important;
+  background-image: none;
+
+  .chat-panel .sidebar-section {
+    display: initial;
+  }
+
+  #main-outlet {
+    margin: unset;
+    border-top-left-radius: var(--d-border-radius);
+    border-top-right-radius: var(--d-border-radius);
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    .full-page-chat {
+      border: 0 !important;
+    }
+  }
+}
+
+body.has-sidebar-page.has-full-page-chat #main-outlet-wrapper {
+  column-gap: var(--space-4);
+}
+
+.sidebar-wrapper:has(.chat-panel) {
+  --d-sidebar-background: transparent;
+  --d-sidebar-footer-fade: transparent;
+  background: transparent;
+
+  .sidebar-container {
+    border-inline-end: 0;
+  }
+
+  .sidebar-footer-wrapper,
+  .sidebar-footer-container,
+  .sidebar-footer-actions {
+    background: transparent;
+  }
+}
+
+// Styles for shadowy chat box view on desktop
+@include viewport.from("sm") {
+  html.has-full-page-chat {
+    background-color: var(--primary-very-low) !important;
+
+    .full-page-chat {
+      background-color: transparent;
+    }
+  }
+
+  .main-chat-outlet {
+    border-top-left-radius: var(--d-border-radius);
+    border-top-right-radius: var(--d-border-radius);
+    box-shadow: 4px 4px 20px #0004;
+    background-color: transparent;
+  }
+
+  .c-navbar-container {
+    border-top-left-radius: var(--d-border-radius);
+    border-top-right-radius: var(--d-border-radius);
+    background-color: var(--primary-very-low);
+
+    .has-side-panel-expanded & {
+      border-top-right-radius: 0;
+
+      &:last-of-type {
+        border-radius: var(--d-border-radius);
+      }
+    }
+  }
+}
+
+.chat-side-panel {
+  background-color: var(--primary-very-low);
+  border: 0;
+  padding-inline: 0;
+  border-top-right-radius: var(--d-border-radius) !important;
+
+  @include viewport.from("sm") {
+    max-width: 364px;
+  }
+
+  .chat-pinned-messages-list {
+    padding-inline: 0;
+  }
+}
+
+.chat-message-creator {
+  &__members {
+    padding-block: var(--space-1);
+
+    .modal.chat-modal-new-message.--quick-palette & {
+      padding-block: var(--space-1);
+    }
+  }
+
+  &__member {
+    padding-block: var(--space-1);
+  }
+
+  &__add-members-header {
+    gap: var(--space-2);
+  }
+
+  &__add-members__close-btn {
+    @include mixins.icon-button-circle;
+
+    .d-modal.chat-modal-new-message.--quick-palette & {
+      @include mixins.icon-button-circle;
+    }
+  }
+}

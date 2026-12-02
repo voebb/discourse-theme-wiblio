@@ -29,7 +29,9 @@ html {
     background-image: none;
   }
 
-  &:not(.wiblio-neutral-palette):has(> body.zlb-community-sidebar-restricted) {
+  &:not(.wiblio-neutral-palette, .has-full-page-chat, .static-*):has(
+      > body.zlb-community-sidebar-restricted
+    ) {
     background-image: light-dark(url($bg_image_url), none);
     background-size: cover;
     background-repeat: no-repeat;

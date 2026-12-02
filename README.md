@@ -33,7 +33,7 @@ See [component extraction and installation](docs/theme-components.md).
 Theme tests declare Chat and zlb-community as dependencies in `about.json` for
 the existing chat connector and sidebar initializer ordering.
 
-Chat bubbles, chat controls, and full-page chat styling live in the separate
+Chat bubbles, chat controls, and message separators live in the separate
 `wiblio-chat-bubbles` theme component, declared in `about.json` under `components`.
 Discourse installs and attaches it when installing Wiblio with component
 installation enabled. The component repository must be accessible to the
@@ -48,7 +48,10 @@ component; the dependency declaration does not enforce a permanent attachment.
 
 The component also supports Foundation independently; see its
 [README](https://github.com/voebb/wiblio-chat-bubbles#readme) for setup and styling
-variables. Community lobby layout remains in this theme.
+variables. Full-page chat layout, shadows, transparent sidebar and footer, panel
+border overrides, and community lobby layout remain in this theme. Full-page
+chat styling lives in `stylesheets/templates/chat.scss`, so Foundation retains
+its standard sidebar and panel borders when using only the bubble component.
 
 `general-nav-header.js` extends the registered `general-nav` sidebar section after
 `zlb-community-sidebar` initializes. Its header action opens the configured navigation

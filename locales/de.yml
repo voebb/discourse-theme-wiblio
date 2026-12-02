@@ -5,6 +5,11 @@
 # https://translate.discourse.org/
 
 de:
+  chat_direct_messages: "Chats"
+  chat_join_channel: "Kanal beitreten"
+  chat_new: "Neuer Chat"
+  sidebar_category_activity: "Neue Themen oder ungelesene Antworten"
+  sidebar_new_topic: "Neuer Beitrag"
   neutral_palette: "Neutral"
   bulk_clear_all: "Alle abwählen"
   clear_category_selection: "Auswahl aufheben"
