@@ -1,5 +1,12 @@
 # wiblio
 
+## Discourse versions
+
+Develop the theme and the Wiblio plugin together on Discourse `latest`.
+For Discourse 2026.7, use the `d-compat/2026.7` theme branch with the original
+`zlb-community` plugin. The compatibility branch preserves the dashboard
+markup and behavior required by that plugin.
+
 ## Color palettes
 
 Wiblio includes Wiblio Default, Wiblio Dark, and the light **Wiblio Neutral** palette.
@@ -28,7 +35,7 @@ for its light gray page background in `color-mappings.scss`.
 The save/discard/continue dialog for unfinished new topics lives in
 `wiblio-topic-draft-confirmation`. See the
 [component installation guide](docs/theme-components.md) for setup.
-Theme tests declare Chat and zlb-community as dependencies in `about.json` for
+Theme tests declare Chat and the Wiblio plugin as dependencies in `about.json` for
 the existing chat connector and sidebar initializer ordering.
 
 Discourse installs and attaches the components listed in `about.json` when

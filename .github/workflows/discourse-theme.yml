@@ -8,19 +8,16 @@ on:
 
 jobs:
   ci:
-    strategy:
-      matrix:
-        core_ref: [main, v2026.7.0-latest]
     uses: discourse/.github/.github/workflows/discourse-theme.yml@v1
     with:
-      core_ref: ${{ matrix.core_ref }}
+      core_ref: latest
 
   checks:
     needs: ci
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: All matrix jobs passed
+      - name: Theme tests passed
         run: |
           if [[ "${{ needs.ci.result }}" != "success" ]]; then
             exit 1
