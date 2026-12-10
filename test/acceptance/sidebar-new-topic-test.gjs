@@ -1,8 +1,7 @@
 import { click, render } from "@ember/test-helpers";
-import { module, test } from "qunit";
+import { module, skip, test } from "qunit";
 import sinon from "sinon";
 import { setupRenderingTest } from "discourse/tests/helpers/component-test";
-import { conditionalTest } from "discourse/tests/helpers/qunit-helpers";
 import SelectTopicTypeModal from "discourse/plugins/zlb-topic-type-selection/discourse/components/select-topic-type-modal" with {
   discourseImport: "optional",
 };
@@ -60,9 +59,9 @@ module("Wiblio | Integration | Component | SidebarNewTopic", function (hooks) {
     );
   });
 
-  conditionalTest(
+  const testWithTopicTypeSelection = SelectTopicTypeModal ? test : skip;
+  testWithTopicTypeSelection(
     "enabled topic type selection opens the plugin popup with each section's category",
-    !!SelectTopicTypeModal,
     async function (assert) {
       this.siteSettings.zlb_topic_type_selection_enabled = true;
       await renderSidebar();
