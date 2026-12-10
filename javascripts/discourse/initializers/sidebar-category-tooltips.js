@@ -4,7 +4,7 @@ import SidebarCategoryActivity from "../components/sidebar-category-activity";
 
 export default {
   name: "wiblio-sidebar-category-tooltips",
-  after: ["zlb-community-sidebar", "wiblio-general-nav-header"],
+  after: "wiblio-general-nav-header",
 
   initialize() {
     withPluginApi((api) => {

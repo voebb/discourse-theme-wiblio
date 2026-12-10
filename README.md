@@ -58,9 +58,9 @@ border overrides, and community lobby layout remain in this theme. Full-page
 chat styling lives in `stylesheets/templates/chat.scss`, so Foundation retains
 its standard sidebar and panel borders when using only the bubble component.
 
-`general-nav-header.js` extends the registered `general-nav` sidebar section after
-`zlb-community-sidebar` initializes. Its header action opens the configured navigation
-category, using the same wide click area as the forum header in `sidebar.scss`.
+`general-nav-header.js` extends the `general-nav` section after the Wiblio
+plugin registers it. Its header action opens the configured navigation category
+using the same wide click area as the forum header in `sidebar.scss`.
 
 The sidebar footer shows legal links in community contexts and full-page chat.
 `sidebar.scss` uses the `has-full-page-chat` body class to keep them visible when

@@ -4,10 +4,13 @@ import { withPluginApi } from "discourse/lib/plugin-api";
 import { customPanels } from "discourse/lib/sidebar/custom-sections";
 import DiscourseURL from "discourse/lib/url";
 import Category from "discourse/models/category";
+import communitySidebar from "discourse/plugins/wiblio/discourse/initializers/community-sidebar" with {
+  discourseImport: "optional",
+};
 
 export default {
   name: "wiblio-general-nav-header",
-  after: "zlb-community-sidebar",
+  after: communitySidebar?.name ?? "inject-objects",
 
   initialize() {
     withPluginApi((api) => {
