@@ -20,9 +20,12 @@ module("Wiblio | Integration | Component | SidebarNewTopic", function (hooks) {
       { communityCategory: this.forumCategory },
       { instantiate: false }
     );
-    this.openComposer = sinon.stub(
-      this.owner.lookup("service:composer"),
-      "openNewTopic"
+    this.openComposer = sinon.stub();
+    this.owner.unregister("service:composer");
+    this.owner.register(
+      "service:composer",
+      { openNewTopic: this.openComposer },
+      { instantiate: false }
     );
     this.showModal = sinon.stub(this.owner.lookup("service:modal"), "show");
   });
