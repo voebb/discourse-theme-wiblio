@@ -14,9 +14,6 @@
     "https://github.com/voebb/wiblio-status-update",
     "https://github.com/voebb/wiblio-topic-draft-confirmation"
   ],
-  "tests": {
-    "requiredPlugins": ["chat", "git@github.com:enstef/wiblio.git"]
-  },
   "assets": {
     "rhomb": "assets/rhomb.svg",
     "bg": "assets/bg.svg",

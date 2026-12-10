@@ -2,7 +2,9 @@
 
 ## Discourse versions
 
-Develop the theme and the Wiblio plugin together on Discourse `latest`.
+Develop the theme and the [Wiblio plugin](https://github.com/voebb/wiblio)
+together on Discourse `latest`. The theme's public CI runs its independent
+QUnit suite. Test the community dashboard with the Wiblio plugin installed.
 For Discourse 2026.7, use the `d-compat/2026.7` theme branch with the original
 `zlb-community` plugin. The compatibility branch preserves the dashboard
 markup and behavior required by that plugin.
