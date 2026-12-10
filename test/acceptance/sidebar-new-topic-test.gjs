@@ -1,4 +1,4 @@
-import { click, render } from "@ember/test-helpers";
+import { click, render, waitUntil } from "@ember/test-helpers";
 import { module, skip, test } from "qunit";
 import sinon from "sinon";
 import { setupRenderingTest } from "discourse/tests/helpers/component-test";
@@ -42,6 +42,7 @@ module("Wiblio | Integration | Component | SidebarNewTopic", function (hooks) {
     await renderSidebar();
 
     await click('[data-section-name="forum"] .w-sidebar-new-topic__button');
+    await waitUntil(() => this.openComposer.calledOnce);
     assert.true(
       this.openComposer.calledWithExactly({ category: this.forumCategory }),
       "forum selects its main category"
@@ -49,6 +50,7 @@ module("Wiblio | Integration | Component | SidebarNewTopic", function (hooks) {
     await click(
       '[data-section-name="general-nav"] .w-sidebar-new-topic__button'
     );
+    await waitUntil(() => this.openComposer.calledTwice);
     assert.true(
       this.openComposer.calledWithExactly({ category: this.navCategory }),
       "general navigation selects its configured main category"
@@ -67,6 +69,7 @@ module("Wiblio | Integration | Component | SidebarNewTopic", function (hooks) {
       await renderSidebar();
 
       await click('[data-section-name="forum"] .w-sidebar-new-topic__button');
+      await waitUntil(() => this.showModal.calledOnce);
       assert.true(
         this.showModal.calledWithExactly(SelectTopicTypeModal, {
           model: { category: this.forumCategory },
@@ -76,6 +79,7 @@ module("Wiblio | Integration | Component | SidebarNewTopic", function (hooks) {
       await click(
         '[data-section-name="general-nav"] .w-sidebar-new-topic__button'
       );
+      await waitUntil(() => this.showModal.calledTwice);
       assert.true(
         this.showModal.calledWithExactly(SelectTopicTypeModal, {
           model: { category: this.navCategory },
