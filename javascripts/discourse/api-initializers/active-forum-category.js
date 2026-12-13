@@ -13,7 +13,7 @@ export default apiInitializer((api) => {
     const communityId = category
       ? api.container
           .lookup("service:community-category-service")
-          .communityCategoryIdForCategory(category)
+          ?.communityCategoryIdForCategory(category)
       : null;
     const communityCategory = Category.findById(communityId);
     const resetUrl =
