@@ -1,10 +1,10 @@
 import { withPluginApi } from "discourse/lib/plugin-api";
 import { customPanels } from "discourse/lib/sidebar/custom-sections";
-import SidebarCategoryActivity from "../components/sidebar-category-activity";
+import SidebarCategoryActivity from "../components/sidebar-category-activity.gjs";
 
 export default {
   name: "wiblio-sidebar-category-tooltips",
-  after: ["zlb-community-sidebar", "wiblio-general-nav-header"],
+  after: "wiblio-general-nav-header",
 
   initialize() {
     withPluginApi((api) => {
