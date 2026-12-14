@@ -4,7 +4,7 @@
 // Resolve category colors on each badge; quote badges carry them on a span.
 .badge-category__wrapper,
 .quote .badge-category,
-.zlb-community-category-icon {
+.w-community-category-icon {
   @include mixins.category-badge-colors;
 }
 
@@ -70,7 +70,7 @@
   }
 }
 
-.zlb-community-category-icon {
+.w-community-category-icon {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -86,11 +86,5 @@
   svg {
     height: 100%;
     width: 100%;
-  }
-}
-
-.categories-wrapper {
-  .badge-category__wrapper:not(.w-community-topic-category__badge) {
-    display: none;
   }
 }

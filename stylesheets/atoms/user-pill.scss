@@ -1,10 +1,10 @@
 :root {
-  --zlb-user-pill-background-color: var(--tertiary-low);
-  --zlb-user-pill-border-color: var(--tertiary-medium);
-  --zlb-user-pill-hover-background-color: var(--tertiary-low);
+  --w-user-pill-background-color: var(--tertiary-low);
+  --w-user-pill-border-color: var(--tertiary-medium);
+  --w-user-pill-hover-background-color: var(--tertiary-low);
 }
 
-.zlb-community-user-pill {
+.w-community-user-pill {
   padding-inline: var(--space-1) var(--space-4);
   padding-block: var(--space-1);
   justify-content: space-between;
@@ -20,12 +20,12 @@
   }
 }
 
-.zlb-community-user-pill__details {
+.w-community-user-pill__details {
   text-align: start;
   gap: var(--space-1);
 }
 
-.zlb-community-user-pill__name,
-.zlb-community-user-pill__username {
+.w-community-user-pill__name,
+.w-community-user-pill__username {
   line-height: 1.1;
 }

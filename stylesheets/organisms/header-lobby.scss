@@ -1,16 +1,20 @@
 @use "lib/viewport";
 
-.zlb-community-lobby-header {
-  --zlb-badge-size: var(--space-4);
-  --zlb-badge-font-size: var(--font-down-1);
-  --zlb-expander-gap: 0;
-  --zlb-expander-padding: var(--space-2);
-  --zlb-expander-user-list-background-color: var(--zlb-card-background-color);
-  --zlb-lobby-header-padding-inline: 0;
-  --zlb-lobby-header-padding-block: var(--space-2);
+.w-community-lobby-header {
+  --w-badge-size: var(--space-4);
+  --w-badge-font-size: var(--font-down-1);
+  --w-expander-gap: 0;
+  --w-expander-padding: var(--space-2);
+  --w-expander-user-list-background-color: var(--w-card-background-color);
+  --w-lobby-header-padding-inline: 0;
+  --w-lobby-header-padding-block: var(--space-2);
   border-radius: 0 0 var(--d-border-radius) var(--d-border-radius);
   outline: 1px solid var(--content-border-color);
-  background-color: var(--zlb-card-background-color);
+  background-color: var(--w-card-background-color);
+
+  @include viewport.until(sm) {
+    --w-lobby-header-title-font-size: min(4rem, 17vw);
+  }
 
   &__title {
     display: block !important;
@@ -21,11 +25,13 @@
   }
 
   &__button {
-    width: var(--space-10);
-    margin-right: var(--space-4);
+    --d-button-transparent-icon-color: var(--d-header-icon-color);
+    --d-button-transparent-text-color--hover: var(--d-header-icon-color--hover);
+    width: var(--w-header-button-size);
+    margin-inline-end: var(--space-4);
   }
 
-  .zlb-community-expander--user-list {
+  .w-community-expander--user-list {
     margin-block-start: var(--space-3);
     padding: 0;
     border-block-start: 1px solid var(--content-border-color);
@@ -35,17 +41,17 @@
       margin-block-start: var(--space-4);
     }
 
-    .zlb-community-expander {
-      padding: var(--zlb-expander-padding);
+    .w-community-expander {
+      padding: var(--w-expander-padding);
 
       &__summary {
-        padding-block-end: var(--zlb-expander-padding);
+        padding-block-end: var(--w-expander-padding);
       }
 
       &__state {
         font-size: var(--font-down-1);
 
-        .zlb-community-badge {
+        .w-community-badge {
           width: var(--space-5);
           height: var(--space-5);
         }
@@ -56,16 +62,16 @@
       }
 
       &__content {
-        padding-inline: var(--zlb-expander-padding);
+        padding-inline: var(--w-expander-padding);
         max-block-size: 50vh;
         overflow-y: auto;
         position: relative;
 
         // Covers hide the scroll shadows when the corresponding edge is reached.
         background:
-          linear-gradient(var(--zlb-card-background-color) 30%, transparent)
+          linear-gradient(var(--w-card-background-color) 30%, transparent)
             center top,
-          linear-gradient(transparent, var(--zlb-card-background-color) 70%)
+          linear-gradient(transparent, var(--w-card-background-color) 70%)
             center bottom,
           radial-gradient(
               farthest-side at 50% 0,
@@ -87,14 +93,14 @@
           100% 14px;
         background-attachment: local, local, scroll, scroll;
 
-        .zlb-community-user-pill-list {
+        .w-community-user-pill-list {
           padding-block: var(--space-2);
         }
       }
     }
 
     &[open] {
-      .zlb-community-expander__state--expanded {
+      .w-community-expander__state--expanded {
         display: flex;
       }
     }

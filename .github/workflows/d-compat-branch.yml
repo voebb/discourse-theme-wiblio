@@ -1,0 +1,112 @@
+name: Maintain d-compat branch
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maintain-d-compat-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    outputs:
+      branch: ${{ steps.resolve.outputs.branch }}
+      existing: ${{ steps.resolve.outputs.existing }}
+      core: ${{ steps.resolve.outputs.core }}
+    steps:
+      - name: Resolve the latest stable Discourse release
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINIMUM: "2026.11"
+        shell: bash
+        run: |
+          set -euo pipefail
+          upstream=https://github.com/discourse/discourse
+          refs=$(git ls-remote --refs "$upstream" 'refs/tags/v20*.0' 'refs/heads/release/*')
+          latest=$(sed -nE 's#^.*refs/tags/v(20[0-9]{2}\.[0-9]+)\.0$#\1#p' <<< "$refs" | sort -V | tail -1)
+          [[ -n "$latest" ]] || { echo "::error::No stable Discourse tag"; exit 1; }
+          if [[ "$(printf '%s\n' "$MINIMUM" "$latest" | sort -V | tail -1)" != "$latest" ]]; then
+            echo "Waiting for stable Discourse $MINIMUM. Latest is $latest." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          core=$(awk -v branch="refs/heads/release/$latest" '$2 == branch {print $1}' <<< "$refs")
+          [[ "$core" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Missing release/$latest"; exit 1; }
+          branch="d-compat/$latest"
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/heads/$branch" \
+            --jq ".[] | select(.ref == \"refs/heads/$branch\") | .object.sha")
+          [[ -z "$existing" || "$existing" =~ ^[0-9a-f]{40}$ ]]
+          echo "core=$core" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "existing=$existing" >> "$GITHUB_OUTPUT"
+
+  candidate:
+    needs: release
+    if: needs.release.outputs.branch != '' && needs.release.outputs.existing == ''
+    uses: ./.github/workflows/discourse-theme.yml
+    with:
+      candidate_core: ${{ needs.release.outputs.core }}
+
+  create:
+    needs: [release, candidate]
+    if: needs.candidate.result == 'success' && needs.release.outputs.existing == ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create the branch at the tested commit without updating existing refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ needs.release.outputs.branch }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$DEFAULT_BRANCH" --jq .object.sha)
+          [[ "$head" == "$GITHUB_SHA" ]] || { echo "::error::Default branch moved, retry"; exit 1; }
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f ref="refs/heads/$BRANCH" -f sha="$GITHUB_SHA" --silent
+
+  test:
+    needs: [release, create]
+    if: >-
+      ${{ !cancelled() && needs.release.result == 'success' &&
+          needs.release.outputs.branch != '' &&
+          (needs.release.outputs.existing != '' || needs.create.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Run branch CI and propagate its conclusion
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ needs.release.outputs.branch }}
+          EXPECTED: ${{ needs.release.outputs.existing || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/actions"
+          run_id=$(gh api --method POST -H 'X-GitHub-Api-Version: 2026-03-10' \
+            "$api/workflows/discourse-theme.yml/dispatches" -f ref="$BRANCH" --jq .workflow_run_id)
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          echo "[$BRANCH CI]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run_id)" >> "$GITHUB_STEP_SUMMARY"
+          while true; do
+            result=$(gh api "$api/runs/$run_id" --jq '[.head_sha, .status, .conclusion] | @tsv')
+            read -r sha status conclusion <<< "$result"
+            [[ "$sha" == "$EXPECTED" ]] || { echo "::error::Branch moved, retry"; exit 1; }
+            if [[ "$status" == completed ]]; then
+              echo "$BRANCH CI finished with $conclusion"
+              [[ "$conclusion" == success ]]
+              exit 0
+            fi
+            sleep 20
+          done

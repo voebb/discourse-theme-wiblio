@@ -18,6 +18,7 @@ de:
   back_to_top: "Nach oben"
   back_to_community: "Community"
   dashboard_welcome: "Willkommen!"
+  dashboard_topic_list_heading: "Das sagt die Community:"
   hot_nav_label: "Meist diskutiert"
   tos: "AGB"
   privacy: "Datenschutz"
@@ -28,6 +29,9 @@ de:
   posted: "Gepostet"
   by_username: "von @%{username}"
   replied: "Letzte Aktivität\u00a0"
+  assigned_to_topic: "Thema zugewiesen an %{name}"
+  assigned_to_post: "Beitrag zugewiesen an %{name}"
+  assigned_to_numbered_post: "Beitrag #%{postNumber} zugewiesen an %{name}"
   vote_count:
     one: "%{count} Stimme"
     other: "%{count} Stimmen"

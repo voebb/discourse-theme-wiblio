@@ -4,13 +4,13 @@ Discourse installs and attaches the Git repositories listed in Wiblio's
 `about.json` on a fresh install. Each listed repository must be accessible to the
 Discourse server and have a default branch with `component: true` in `about.json`.
 
-| Component                                                                                     | Site prerequisite                     |
-| --------------------------------------------------------------------------------------------- | ------------------------------------- |
-| [`wiblio-calendar-event-hover`](https://github.com/voebb/wiblio-calendar-event-hover)         | `discourse-calendar` with post events |
-| [`wiblio-chat-bubbles`](https://github.com/voebb/wiblio-chat-bubbles)                         | Discourse Chat                        |
-| [`wiblio-composer-improvements`](https://github.com/voebb/wiblio-composer-improvements)       |                                       |
-| [`wiblio-status-update`](https://github.com/voebb/wiblio-status-update)                       | `enable_user_status`                  |
-| [`wiblio-topic-draft-confirmation`](https://github.com/voebb/wiblio-topic-draft-confirmation) |                                       |
+| Component                                                                                     | Site prerequisite                                         |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [`wiblio-calendar-event-hover`](https://github.com/voebb/wiblio-calendar-event-hover)         | Post events in `discourse-events` or `discourse-calendar` |
+| [`wiblio-chat-bubbles`](https://github.com/voebb/wiblio-chat-bubbles)                         | Discourse Chat                                            |
+| [`wiblio-composer-improvements`](https://github.com/voebb/wiblio-composer-improvements)       |                                                           |
+| [`wiblio-status-update`](https://github.com/voebb/wiblio-status-update)                       | `enable_user_status`                                      |
+| [`wiblio-topic-draft-confirmation`](https://github.com/voebb/wiblio-topic-draft-confirmation) |                                                           |
 
 ## Upgrade and local installation
 

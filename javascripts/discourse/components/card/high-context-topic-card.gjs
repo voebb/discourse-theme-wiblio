@@ -1,36 +1,27 @@
 import Component from "@glimmer/component";
 import { on } from "@ember/modifier";
 import { action } from "@ember/object";
-import { service } from "@ember/service";
 import { themePrefix } from "virtual:theme";
-import BulkSelectCheckbox from "discourse/components/topic-list/bulk-select-checkbox";
+import PluginOutlet from "discourse/components/plugin-outlet";
+import NewRepliesDot from "discourse/components/topic-list/new-replies-dot";
 import TopicExcerpt from "discourse/components/topic-list/topic-excerpt";
 import TopicLink from "discourse/components/topic-list/topic-link";
 import UnreadIndicator from "discourse/components/topic-list/unread-indicator";
 import TopicPostBadges from "discourse/components/topic-post-badges";
 import TopicStatus from "discourse/components/topic-status";
+import lazyHash from "discourse/helpers/lazy-hash";
 import topicFeaturedLink from "discourse/helpers/topic-featured-link";
 import { shortDateNoYear } from "discourse/lib/formatter";
-import { or } from "discourse/truth-helpers";
 import { categoryLinkHTML } from "discourse/ui-kit/helpers/d-category-link";
-import concatClass from "discourse/ui-kit/helpers/d-concat-class";
 import discourseTags from "discourse/ui-kit/helpers/d-discourse-tags";
-import formatDate from "discourse/ui-kit/helpers/d-format-date";
 import icon from "discourse/ui-kit/helpers/d-icon";
 import number from "discourse/ui-kit/helpers/d-number";
 import { i18n } from "discourse-i18n";
-import { getTopicStatusBadge } from "../../lib/topic-status-badge";
+import TopicCardActivity from "./topic-card-activity";
 import TopicCardAvatar from "./topic-card-avatar";
+import TopicCardStatus from "./topic-card-status";
 
 export default class HighContextTopicCard extends Component {
-  @service capabilities;
-
-  get hasSolved() {
-    return (
-      this.args.topic.has_accepted_answer || this.args.topic.accepted_answer
-    );
-  }
-
   get hasVotes() {
     return this.args.topic.can_vote && this.args.topic.vote_count > 0;
   }
@@ -39,30 +30,6 @@ export default class HighContextTopicCard extends Component {
     return i18n(themePrefix("vote_count"), {
       count: this.args.topic.vote_count,
     });
-  }
-
-  get hasAssigned() {
-    return this.args.topic.assigned_to_user || this.hasIndirectAssignments;
-  }
-
-  get assignedUser() {
-    return this.args.topic.assigned_to_user;
-  }
-
-  get hasIndirectAssignments() {
-    const indirect = this.args.topic.indirectly_assigned_to;
-    return indirect && Object.keys(indirect).length > 0;
-  }
-
-  get indirectAssignees() {
-    const indirect = this.args.topic.indirectly_assigned_to;
-    if (!indirect) {
-      return [];
-    }
-    return Object.values(indirect).map((assignment) => ({
-      user: assignment.assigned_to,
-      postNumber: assignment.post_number,
-    }));
   }
 
   get hasTags() {
@@ -96,32 +63,8 @@ export default class HighContextTopicCard extends Component {
     );
   }
 
-  get statusBadge() {
-    return getTopicStatusBadge(this.args.topic);
-  }
-
   get topicCreator() {
     return this.args.topic.creator;
-  }
-
-  get lastPoster() {
-    return {
-      user: this.args.topic.lastPosterUser,
-      username: this.args.topic.last_poster_username,
-    };
-  }
-
-  get replyUsers() {
-    const users = (this.args.topic.posters || [])
-      .map((poster) => poster.user)
-      .filter((user) => user && user.id !== this.topicCreator?.id);
-    const lastPoster = this.lastPoster.user;
-
-    if (lastPoster && !users.some((user) => user.id === lastPoster.id)) {
-      users.push(lastPoster);
-    }
-
-    return users;
   }
 
   get topicTimestamp() {
@@ -139,15 +82,6 @@ export default class HighContextTopicCard extends Component {
   }
 
   <template>
-    {{#if @bulkSelectEnabled}}
-      <BulkSelectCheckbox
-        @topic={{@topic}}
-        @isSelected={{@isSelected}}
-        @onToggle={{@onBulkSelectToggle}}
-        class="hc-topic-card__bulk-select"
-      />
-    {{/if}}
-
     <td class="hc-topic-card">
       <div class="hc-topic-card__header">
         <div class="hc-topic-card__op">
@@ -159,41 +93,18 @@ export default class HighContextTopicCard extends Component {
               {{i18n (themePrefix "posted")}}
               {{this.topicTimestamp}}
             </span>
-            <span class="hc-topic-card__op-name">
-              {{i18n
-                (themePrefix "by_username")
-                username=this.topicCreator.username
-              }}</span>
+            {{#if this.topicCreator.username}}
+              <span class="hc-topic-card__op-name">
+                {{i18n
+                  (themePrefix "by_username")
+                  username=this.topicCreator.username
+                }}
+              </span>
+            {{/if}}
           </div>
 
         </div>
-        <div class="hc-topic-card__status-tags">
-          {{#if this.hasSolved}}
-            <span class="hc-topic-card__status --solved">
-              {{#if this.capabilities.viewport.sm}}
-                {{i18n (themePrefix "solved")}}
-              {{/if}}
-              {{icon "square-check"}}
-            </span>
-          {{/if}}
-
-          {{#if this.statusBadge}}
-            <span
-              class={{concatClass
-                "hc-topic-card__status"
-                this.statusBadge.className
-              }}
-            >
-              {{icon this.statusBadge.icon}}
-
-              {{#if this.capabilities.viewport.sm}}
-                <span class="hc-topic-card__status-text">{{i18n
-                    this.statusBadge.text
-                  }}</span>
-              {{/if}}
-            </span>
-          {{/if}}
-        </div>
+        <TopicCardStatus @topic={{@topic}} />
       </div>
 
       <div class="hc-topic-card__content">
@@ -208,12 +119,22 @@ export default class HighContextTopicCard extends Component {
           {{~#if @topic.featured_link~}}
             &nbsp;{{topicFeaturedLink @topic}}
           {{~/if~}}
-          <UnreadIndicator @topic={{@topic}} />
-          <TopicPostBadges
-            @unreadPosts={{@topic.unread_posts}}
-            @unseen={{@topic.unseen}}
-            @url={{@topic.lastUnreadUrl}}
+          <PluginOutlet
+            @name="topic-list-after-title"
+            @outletArgs={{lazyHash topic=@topic}}
           />
+          <UnreadIndicator @topic={{@topic}} />
+          {{#if @topic.is_nested_view}}
+            {{#if @topic.has_new_replies}}
+              <NewRepliesDot @topic={{@topic}} />
+            {{/if}}
+          {{else if @showTopicPostBadges}}
+            <TopicPostBadges
+              @unreadPosts={{@topic.unread_posts}}
+              @unseen={{@topic.unseen}}
+              @url={{@topic.lastUnreadUrl}}
+            />
+          {{/if}}
         </div>
 
         {{#if this.hasExcerpt}}
@@ -221,51 +142,7 @@ export default class HighContextTopicCard extends Component {
         {{/if}}
       </div>
 
-      {{#if (or this.hasReplies this.hasAssigned)}}
-        <div class="hc-topic-card__context">
-          {{#if this.hasReplies}}
-            {{#if this.replyUsers.length}}
-              <div class="hc-topic-card__reply-users">
-                {{#each this.replyUsers key="id" as |user|}}
-                  <span
-                    class="hc-topic-card__reply-user"
-                    title={{user.username}}
-                  >
-                    <TopicCardAvatar @user={{user}} @imageSize="tiny" />
-                  </span>
-                {{/each}}
-              </div>
-            {{/if}}
-            <div class="hc-topic-card__last-reply">
-              <span>{{i18n (themePrefix "replied")}}</span>
-              <span class="hc-topic-card__time">
-                {{formatDate @topic.bumpedAt leaveAgo="true"}}
-              </span>
-            </div>
-          {{/if}}
-          {{#if this.hasAssigned}}
-            {{#if this.assignedUser}}
-              <div class="hc-topic-card__assigned">
-                {{icon "user-plus"}}
-                <span
-                  class="hc-topic-card__assigned-name"
-                >{{this.assignedUser.username}}</span>
-              </div>
-            {{/if}}
-            {{#each this.indirectAssignees as |assignment|}}
-              <div class="hc-topic-card__assigned">
-                {{icon "user-plus"}}
-                <span
-                  class="hc-topic-card__assigned-name"
-                >{{assignment.user.username}}</span>
-                <span
-                  class="hc-topic-card__assigned-post"
-                >#{{assignment.postNumber}}</span>
-              </div>
-            {{/each}}
-          {{/if}}
-        </div>
-      {{/if}}
+      <TopicCardActivity @topic={{@topic}} />
 
       <div class="hc-topic-card__footer">
         <div class="hc-topic-card__category-tags">

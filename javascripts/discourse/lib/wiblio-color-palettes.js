@@ -19,13 +19,16 @@ export function wiblioColorPalette(site, mode) {
   }
 }
 
-export function applyNeutralPaletteClass(site) {
+export function isNeutralPalette(site) {
   const neutral = wiblioColorPalette(site, "neutral");
   const lightSchemeId =
     document.querySelector("link.light-scheme")?.dataset.schemeId;
+  return !!neutral && Number(lightSchemeId) === neutral.id;
+}
 
+export function applyNeutralPaletteClass(site) {
   document.documentElement.classList.toggle(
     "wiblio-neutral-palette",
-    !!neutral && Number(lightSchemeId) === neutral.id
+    isNeutralPalette(site)
   );
 }

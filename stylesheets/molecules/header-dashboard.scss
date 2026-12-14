@@ -1,6 +1,6 @@
 @use "lib/viewport";
 
-.zlb-community-header {
+.w-community-header {
   overflow: visible;
 
   &--dashboard {
@@ -26,7 +26,7 @@
       padding-block-start: 5%;
     }
 
-    .zlb-community-header {
+    .w-community-header {
       &__titles {
         inset: 0;
         top: auto;

@@ -37,7 +37,7 @@ body.signup-page {
   }
 
   h1:not(.d-modal__title-text),
-  .zlb-community-your-community {
+  .w-community-your-community {
     transform: translateX(-1.5rem);
 
     @include viewport.from("sm") {
@@ -212,7 +212,7 @@ body.signup-page {
       margin-bottom: var(--space-2);
     }
 
-    .zlb-community-your-community {
+    .w-community-your-community {
       margin: 0;
       align-self: flex-start;
       font-size: 1.2em !important;
@@ -273,4 +273,29 @@ body.signup-page {
       }
     }
   }
+}
+
+.body-page .nav-pills {
+  --d-nav-color--active: var(--primary);
+  --d-nav-border-color--active: var(--primary);
+  flex-wrap: wrap;
+  overflow: visible;
+
+  > li {
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  > li > a {
+    min-height: var(--space-11);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.body-page [itemprop="mainContentOfPage"] h1 {
+  font-size: clamp(1.25rem, 7vw, 2em);
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
 }

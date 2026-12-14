@@ -1,3 +1,5 @@
+@use "_design-tokens/mixins";
+
 .list-controls {
   z-index: 1;
   position: sticky;
@@ -19,6 +21,11 @@
     .navigation-controls {
       height: 100%;
 
+      > .btn-icon.no-text {
+        @include mixins.icon-button-circle;
+        padding: 0;
+      }
+
       .topic-create-button__combo {
         order: 2;
       }
@@ -30,7 +37,7 @@
   }
 }
 
-#main-outlet:has(.zlb-community-category-header) {
+#main-outlet:has(.w-community-category-header) {
   #navigation-bar > li.new {
     display: none;
   }

@@ -1,7 +1,9 @@
 import { apiInitializer } from "discourse/lib/api";
+import resolveCommunityCategory from "../lib/community-category-context";
 
 export default apiInitializer((api) => {
-  if (!api.container.lookup("service:site-settings").zlb_community_enabled) {
+  const siteSettings = api.container.lookup("service:site-settings");
+  if (!siteSettings.zlb_community_enabled) {
     return;
   }
 
@@ -14,8 +16,11 @@ export default apiInitializer((api) => {
     const category = router.currentRoute?.attributes?.category;
     if (
       router.currentRouteName?.startsWith("discovery.") &&
-      category &&
-      communityCategoryService.communityCategoryIdForCategory(category)
+      resolveCommunityCategory({
+        category,
+        enabled: siteSettings.zlb_community_enabled,
+        communityCategoryService,
+      })
     ) {
       return false;
     }

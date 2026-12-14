@@ -3,6 +3,8 @@ import { withPluginApi } from "discourse/lib/plugin-api";
 import DashboardPinnedTopicCard from "../components/card/dashboard-pinned-topic-card";
 import HighContextTopicCard from "../components/card/high-context-topic-card";
 import isTopicCardContext from "../lib/topic-card-context";
+import handleTopicCardClick from "../lib/topic-card-navigation";
+import { getTopicStatusBadge } from "../lib/topic-status-badge";
 
 function highContextCard(listContext) {
   const hideExcerpt = listContext === "zlb-community-dashboard-topic-list";
@@ -12,9 +14,7 @@ function highContextCard(listContext) {
       @topic={{@topic}}
       @hideCategory={{@hideCategory}}
       @hideExcerpt={{hideExcerpt}}
-      @bulkSelectEnabled={{@bulkSelectEnabled}}
-      @isSelected={{@isSelected}}
-      @onBulkSelectToggle={{@onBulkSelectToggle}}
+      @showTopicPostBadges={{@showTopicPostBadges}}
     />
   </template>;
 }
@@ -79,11 +79,7 @@ export default {
             classes.push("--has-replies");
           }
 
-          if (
-            context.topic.is_hot ||
-            context.topic.pinned ||
-            context.topic.pinned_globally
-          ) {
+          if (getTopicStatusBadge(context.topic)) {
             classes.push("--has-status-card");
           }
 
@@ -98,46 +94,7 @@ export default {
 
       api.registerBehaviorTransformer(
         "topic-list-item-click",
-        ({ context, next }) => {
-          const { event } = context;
-
-          if (!isTopicCardContext(context)) {
-            return next();
-          }
-
-          if (
-            (event.target.closest("a, button, input") &&
-              !event.target.closest(".topic-excerpt")) ||
-            event.target.closest(".topic-excerpt-more")
-          ) {
-            return next();
-          }
-
-          event.preventDefault();
-          event.stopPropagation();
-
-          const topicLink = event.target
-            .closest("tr")
-            .querySelector("a.raw-topic-link");
-
-          if (event.button === 1) {
-            // click events with button=1 can't naturally trigger browser navigation
-            window.open(topicLink.href, "_blank", "noopener,noreferrer");
-            return;
-          }
-
-          topicLink.dispatchEvent(
-            new MouseEvent("click", {
-              ctrlKey: event.ctrlKey,
-              metaKey: event.metaKey,
-              shiftKey: event.shiftKey,
-              button: event.button,
-              which: event.which,
-              bubbles: true,
-              cancelable: true,
-            })
-          );
-        }
+        handleTopicCardClick
       );
     });
   },

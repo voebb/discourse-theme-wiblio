@@ -1,14 +1,5 @@
 # wiblio
 
-## Discourse versions
-
-Develop the theme and the [Wiblio plugin](https://github.com/voebb/wiblio)
-together on Discourse `latest`. The theme's public CI runs its independent
-QUnit suite. Test the community dashboard with the Wiblio plugin installed.
-For Discourse 2026.7, use the `d-compat/2026.7` theme branch with the original
-`zlb-community` plugin. The compatibility branch preserves the dashboard
-markup and behavior required by that plugin.
-
 ## Color palettes
 
 Wiblio includes Wiblio Default, Wiblio Dark, and the light **Wiblio Neutral** palette.
@@ -37,8 +28,9 @@ for its light gray page background in `color-mappings.scss`.
 The save/discard/continue dialog for unfinished new topics lives in
 `wiblio-topic-draft-confirmation`. See the
 [component installation guide](docs/theme-components.md) for setup.
-Theme tests declare Chat and the Wiblio plugin as dependencies in `about.json` for
-the existing chat connector and sidebar initializer ordering.
+Theme tests require Chat. For integration tests, also load Wiblio and
+`wiblio-topic-type-selection`. The sidebar sends the section's main category
+to the same topic creation hook as the forum and the community dashboard.
 
 Discourse installs and attaches the components listed in `about.json` when
 installing Wiblio. The bundle includes calendar hover previews, chat styling,
@@ -58,23 +50,28 @@ border overrides, and community lobby layout remain in this theme. Full-page
 chat styling lives in `stylesheets/templates/chat.scss`, so Foundation retains
 its standard sidebar and panel borders when using only the bubble component.
 
-`general-nav-header.js` extends the `general-nav` section after the Wiblio
-plugin registers it. Its header action opens the configured navigation category
-using the same wide click area as the forum header in `sidebar.scss`.
+`general-nav-header.js` extends the registered `forum` and `general-nav` sections
+after Discourse initializes the community plugin. Their link tooltips show the full link
+text. Category activity dots use a shared tracking subscription and leave existing
+suffix components in place. The `general-nav` header action opens the configured
+navigation category, using the same wide click area as the forum header in
+`sidebar.scss`.
 
 The sidebar footer shows legal links in community contexts and full-page chat.
 `sidebar.scss` uses the `has-full-page-chat` body class to keep them visible when
 chat is opened outside a community context.
 
-The Wiblio plugin renders the dashboard topic-list heading and the full-card
-navigation links for events and the forum. Individual event and subcategory
-links stay independently clickable above the card link. The theme styles the
-arrow in `stylesheets/atoms/card.scss`. It slides in on hover or keyboard
-focus, stays visible on touch devices, and respects reduced motion.
+The Wiblio community plugin renders the dashboard events and forum card links
+and the topic-list heading. One dashboard observer keeps these elements up to
+date on older community plugin versions. Individual event and subcategory
+links remain independently clickable above the card link.
+The top-corner arrow slides in on hover or keyboard focus, stays visible on touch
+devices, and respects reduced motion.
 
 The event popover's hover behavior lives in `wiblio-calendar-event-hover`.
-Calendar colors, event badges, toolbar layout, and `calendar-event-colors.js`
-remain in Wiblio.
+Wiblio owns calendar colors, event badges, and toolbar layout.
+Each mounted FullCalendar instance keeps its badges in sync with the event
+colors, including the dot color used for timed events in the month view.
 
 Dashboard topic cards use the same full-card click behavior as forum topic lists.
 Links and controls within each card keep their individual actions. Pinned topics
@@ -86,10 +83,10 @@ focus, and touch devices as the events and forum cards. No other icons, excerpts
 or metadata are rendered.
 
 The forum expander marks the current subcategory button with
-`.zlb-community-category-button.is-active`. The theme updates this class on navigation.
+`.w-community-category-button.is-active`. The theme updates this class on navigation.
 The selected tile links back to all community categories and displays a noninteractive
-clear-selection chip in its top corner. Its original category URL is preserved in
-`data-wiblio-category-url` so later navigation restores the correct link.
+clear-selection chip in its top corner. Wiblio restores the category URL when
+the selection changes and keeps descriptions supplied by other components.
 
 `ForumCategoryBreadcrumbs` renders the community category and selected subcategory
 in the `discovery-above` outlet above the topic list at all viewport widths.
@@ -101,10 +98,11 @@ only when a subcategory is selected.
 
 Community topic pages show the community main category and, when applicable, the
 topic's subcategory in `.topic-category` and below the title in the header.
-`community-topic-category.gjs` replaces `topic-category-wrapper` and
-`header-categories-wrapper`, omitting ancestors above the community while retaining
-topic tags, featured links, and the `topic-category` outlet. `badge-category.scss`
-keeps these community badges visible in the compact header.
+`community-category-context.js` resolves the community category for the topic
+header, breadcrumbs, and forum filter. `community-topic-category.gjs` renders
+community badges in `topic-category-link-wrapper` and `header-categories-wrapper`.
+Discourse renders the default category links when the community category is
+unavailable and retains ownership of private-message groups, tags, and featured links.
 
 The "New" navigation tab is hidden on community forum category pages via
 `list-controls.scss`; direct URLs remain accessible.
@@ -156,6 +154,12 @@ preserves the link, icon, and rendering markers and leaves other links unchanged
 For more information working with and installing Discourse, please see the [Discourse documentation](https://meta.discourse.org/t/introduction-to-discourse-development).
 
 ## Developing locally
+
+The Wiblio topic selector requires Discourse 2026.11 or later.
+Read `about.json` on your branch for the installed component list. At the
+`2.0.0-rc.1` baseline, `d-compat/2026.7` lists all five components and
+`main` lists only Chat Bubbles. Calendar hover uses the post-event calendar
+UI in `discourse-events`, called `discourse-calendar` in older Discourse releases.
 
 When Discourse runs in the local `discourse_dev` Docker container, run Rails
 commands inside that container via `bin/docker/exec` from the Discourse root.

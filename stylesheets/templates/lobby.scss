@@ -1,7 +1,7 @@
 @use "lib/viewport";
 
 // Adds height of community-header to standard full chat height
-html.keyboard-visible .zlb-community-lobby .chat-channel {
+html.keyboard-visible .w-community-lobby .chat-channel {
   @include viewport.until(sm) {
     height: calc(
       var(--composer-vh, 1vh) * 100 - var(--main-outlet-offset, 0px) -
@@ -24,7 +24,12 @@ html.keyboard-visible .zlb-community-lobby .chat-channel {
   margin-bottom: var(--space-2);
 }
 
-.zlb-community-lobby {
+.w-community-lobby {
+  // The application renders global banners and notices above the lobby outlet.
+  #main-container {
+    display: none;
+  }
+
   #main-outlet-wrapper {
     max-width: unset;
     margin-inline: 0;
@@ -54,7 +59,7 @@ html.keyboard-visible .zlb-community-lobby .chat-channel {
 }
 
 @include viewport.from(lg) {
-  .zlb-community-lobby {
+  .w-community-lobby {
     #main-outlet {
       height: calc(100dvh - var(--space-4));
       margin-block-start: var(--space-4);

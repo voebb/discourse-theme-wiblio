@@ -1,13 +1,13 @@
 @use "lib/viewport";
 
 :root {
-  --zlb-highlighted-title-padding: 0;
-  --zlb-highlighted-title-border-radius: 0;
-  --zlb-highlighted-title-background-color: unset;
-  --zlb-highlighted-title-color: initial;
-  --zlb-highlighted-title-text-transform: initial;
-  --zlb-header-title-line-height: 100%;
-  --zlb-header-subtitle-font-weight: 700;
+  --w-highlighted-title-padding: 0;
+  --w-highlighted-title-border-radius: 0;
+  --w-highlighted-title-background-color: unset;
+  --w-highlighted-title-color: initial;
+  --w-highlighted-title-text-transform: initial;
+  --w-header-title-line-height: 100%;
+  --w-header-subtitle-font-weight: 700;
 }
 
 @mixin title-highlighted {
@@ -38,12 +38,12 @@ h1:not(
   [data-topic-id],
   .header-title,
   .d-modal__title-text,
-  .zlb-community-header__title,
-  .zlb-community-lobby-header__title
+  .w-community-header__title,
+  .w-community-lobby-header__title
 ),
 .login-welcome-title h1:not(.d-modal__title-text),
-.zlb-community-highlighted-title,
-.zlb-community-your-community {
+.w-community-highlighted-title,
+.w-community-your-community {
   @include title-highlighted;
 
   div {
@@ -51,13 +51,13 @@ h1:not(
   }
 }
 
-.zlb-community-header__title,
-.zlb-community-lobby-header__title {
+.w-community-header__title,
+.w-community-lobby-header__title {
   font-weight: 900;
 }
 
-.zlb-community-header__subtitle,
-.zlb-community-lobby-header__subtitle {
+.w-community-header__subtitle,
+.w-community-lobby-header__subtitle {
   font-size: var(--font-0);
 
   @include viewport.from(sm) {

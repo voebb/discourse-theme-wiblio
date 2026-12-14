@@ -1,6 +1,9 @@
+@use "_design-tokens/mixins";
+
 .group-members {
+  --member-action-size: var(--space-8);
   margin: 0;
-  padding-block-start: var(--zlb-card-padding);
+  padding-block-start: var(--w-card-padding);
 
   .directory-table__header {
     display: none;
@@ -27,10 +30,10 @@
       [actions-end chat-end status-start] auto
       [user-end status-end last-posted-start last-seen-start added-start] auto
       [last-posted-end last-seen-end added-end];
-    border: 1px solid var(--zlb-card-border-color);
+    border: 1px solid var(--w-card-border-color);
     border-radius: var(--d-border-radius);
-    background-color: var(--zlb-card-background-color);
-    padding: var(--zlb-card-padding);
+    background-color: var(--w-card-background-color);
+    padding: var(--w-card-padding);
     gap: var(--space-4) var(--space-2);
   }
 
@@ -76,16 +79,34 @@
     grid-area: last-seen;
   }
 
+  .group-member-dropdown summary,
+  .chat-direct-message-btn {
+    @include mixins.icon-button-circle(var(--member-action-size));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .group-member-dropdown summary .select-kit-header-wrapper {
+    justify-content: center;
+  }
+
   .chat-direct-message-btn {
     grid-area: chat;
-    align-self: start;
+    place-self: start end;
   }
 
   .directory-table__cell--member-settings {
-    grid-area: actions;
-    height: fit-content;
-    justify-content: end;
-    align-items: center;
+    grid-area: actions-start / actions-start / actions-end / chat-end;
+    place-self: start end;
+  }
+
+  .directory-table__row:has(.chat-direct-message-btn)
+    .directory-table__cell--member-settings {
+    margin-inline-end: calc(var(--member-action-size) + var(--space-2));
   }
 
   .directory-table__cell--added,
@@ -106,7 +127,7 @@
   }
 
   .user-info {
-    margin-block-start: calc(-1 * (var(--space-4) + var(--zlb-card-padding)));
+    margin-block-start: calc(-1 * (var(--space-4) + var(--w-card-padding)));
     flex-direction: column;
   }
 

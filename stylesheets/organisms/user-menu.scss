@@ -16,3 +16,13 @@
   .icon-avatar__icon-wrapper {
   background-color: var(--highlight);
 }
+
+// The Office outlet sits after invitations. Keep keyboard and visual order together.
+#quick-access-profile ul:has(> .invites + .office-profile-files-menu-item) {
+  reading-flow: flex-visual;
+
+  > .invites,
+  > .office-profile-files-menu-item ~ * {
+    order: 1;
+  }
+}

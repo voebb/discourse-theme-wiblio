@@ -74,3 +74,35 @@ body.scrolled {
     filter: brightness(120%) saturate(150%);
   }
 }
+
+.d-header-icons .wiblio-review-button .btn.icon {
+  width: var(--w-header-button-size);
+  justify-content: center;
+  gap: 0;
+
+  .d-icon {
+    margin-inline: 0;
+  }
+
+  // The button provides its own translated title and accessible name.
+  .d-button-label {
+    display: none;
+  }
+}
+
+@media (width <= 26rem) {
+  .d-header:has(.d-header-icons > li:nth-child(7)) {
+    --w-header-button-size: clamp(2rem, 10vw, 2.5rem);
+
+    .d-header-icons {
+      column-gap: var(--space-1);
+      margin-inline-start: var(--space-1);
+      padding-inline-end: 0;
+
+      .btn.icon,
+      .language-switcher-trigger {
+        width: var(--w-header-button-size);
+      }
+    }
+  }
+}

@@ -1,22 +1,22 @@
 :root {
-  --zlb-expander-gap: var(--space-2);
-  --zlb-expander-padding: var(--space-5);
+  --w-expander-gap: var(--space-2);
+  --w-expander-padding: var(--space-5);
 }
 
-.zlb-community-expander {
+.w-community-expander {
   padding: 0;
   gap: 0;
 
   &[open] {
-    padding-block-end: var(--zlb-expander-padding);
+    padding-block-end: var(--w-expander-padding);
 
-    .zlb-community-expander__summary {
+    .w-community-expander__summary {
       padding-bottom: var(--space-3);
     }
   }
 
   &__summary {
-    padding: var(--zlb-expander-padding);
+    padding: var(--w-expander-padding);
 
     * {
       user-select: none;
@@ -32,6 +32,6 @@
   }
 
   &__content {
-    padding-inline: var(--zlb-expander-padding);
+    padding-inline: var(--w-expander-padding);
   }
 }

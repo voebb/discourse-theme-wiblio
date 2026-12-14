@@ -1,5 +1,56 @@
-import ChatDirectMessageButton from "discourse/plugins/chat/discourse/components/chat/direct-message-button";
+import Component from "@glimmer/component";
+import { action } from "@ember/object";
+import { getOwner } from "@ember/owner";
+import { service } from "@ember/service";
+import { popupAjaxError } from "discourse/lib/ajax-error";
+import DButton from "discourse/ui-kit/d-button";
+import { i18n } from "discourse-i18n";
 
-<template>
-  <ChatDirectMessageButton @user={{@outletArgs.member}} @modal={{true}} />
-</template>
+export default class InlineChatButton extends Component {
+  @service router;
+
+  get canMessage() {
+    return (
+      this.args.outletArgs.member?.username && this.#chat?.userCanDirectMessage
+    );
+  }
+
+  get label() {
+    return i18n("chat.placeholder_users", {
+      commaSeparatedNames: this.args.outletArgs.member.username,
+    });
+  }
+
+  get #chat() {
+    return getOwner(this).lookup("service:chat");
+  }
+
+  @action
+  async openChat() {
+    if (!this.canMessage) {
+      return;
+    }
+    try {
+      const channel = await this.#chat.upsertDmChannel({
+        usernames: [this.args.outletArgs.member.username],
+      });
+      if (channel && !this.isDestroying) {
+        this.router.transitionTo("chat.channel", ...channel.routeModels);
+      }
+    } catch (error) {
+      popupAjaxError(error);
+    }
+  }
+
+  <template>
+    {{#if this.canMessage}}
+      <DButton
+        class="btn-default chat-direct-message-btn"
+        @action={{this.openChat}}
+        @icon="d-chat"
+        @translatedAriaLabel={{this.label}}
+        @translatedTitle={{this.label}}
+      />
+    {{/if}}
+  </template>
+}

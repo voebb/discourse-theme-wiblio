@@ -1,6 +1,6 @@
 @use "lib/viewport";
 
-.zlb-community-grid {
+.w-community-grid {
   --heading-font-weight: 600;
   padding-bottom: 1px; // Keep the grid's bottom border visible.
 
@@ -19,7 +19,7 @@
     }
   }
 
-  .zlb-community-dashboard-topic-list {
+  .w-community-dashboard-topic-list {
     align-items: center;
 
     &__empty {
@@ -46,11 +46,6 @@
         min-block-size: 0;
         overflow-y: auto;
       }
-
-      &__actions {
-        inset-block-start: 0;
-        padding-block-start: 0;
-      }
     }
 
     .topic-list {
@@ -73,29 +68,17 @@
     }
   }
 
-  &--forum {
-    .zlb-community-category-button__description {
-      display: none;
-    }
+  // The dashboard and forum can have different widths at the same viewport.
+  &--forum,
+  &--category-expander {
+    --category-column: calc((100% - 2 * var(--w-community-grid-gap)) / 3);
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, max(13.75rem, var(--category-column))), 1fr)
+    );
+  }
 
-    @media screen and (width >= 600px) and (width < 768px) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    @media screen and (width >= 768px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @media screen and (width >= 800px) and (width < 1024px) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    @media screen and (width >= 1024px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @media screen and (width >= 1330px) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+  &--forum .w-community-category-button__description {
+    display: none;
   }
 }

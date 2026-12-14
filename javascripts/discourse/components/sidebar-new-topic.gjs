@@ -1,49 +1,84 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
-import { registerDestructor } from "@ember/destroyable";
 import { fn } from "@ember/helper";
 import { action } from "@ember/object";
 import { scheduleOnce } from "@ember/runloop";
 import { service } from "@ember/service";
+import { modifier } from "ember-modifier";
 import { themePrefix } from "virtual:theme";
+import { applyBehaviorTransformer } from "discourse/lib/transformer";
 import Category from "discourse/models/category";
 import DButton from "discourse/ui-kit/d-button";
-import SelectTopicTypeModal from "discourse/plugins/zlb-topic-type-selection/discourse/components/select-topic-type-modal" with {
-  discourseImport: "optional",
-};
+
+const SECTION_SELECTOR =
+  '.sidebar-section[data-section-name="forum"], .sidebar-section[data-section-name="general-nav"]';
+
+function includesSection(nodes) {
+  for (const node of nodes) {
+    if (
+      node.matches?.(SECTION_SELECTOR) ||
+      node.querySelector?.(SECTION_SELECTOR)
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// The outlet sits inside each desktop or mobile sidebar, outside its sections.
+const observeSections = modifier((element, [updateTargets]) => {
+  const sidebar = element.closest(
+    ".sidebar-container, .sidebar-hamburger-dropdown"
+  );
+  if (!sidebar) {
+    return;
+  }
+
+  const scheduleUpdate = () =>
+    scheduleOnce("afterRender", null, updateTargets, sidebar);
+  const observer = new MutationObserver((changes) => {
+    if (
+      changes.some(
+        ({ type, addedNodes, removedNodes }) =>
+          type === "attributes" ||
+          includesSection(addedNodes) ||
+          includesSection(removedNodes)
+      )
+    ) {
+      scheduleUpdate();
+    }
+  });
+  observer.observe(sidebar, {
+    childList: true,
+    subtree: true,
+    attributeFilter: ["data-section-name"],
+  });
+  scheduleUpdate();
+
+  return () => observer.disconnect();
+});
 
 export default class SidebarNewTopic extends Component {
   @service communityCategoryService;
   @service composer;
   @service currentUser;
-  @service modal;
   @service siteSettings;
 
   @tracked targets = [];
 
-  constructor() {
-    super(...arguments);
-    // Section has no footer outlet; portals keep rendering owned by Ember.
-    const observer = new MutationObserver(() => {
-      scheduleOnce("afterRender", this, this.updateTargets);
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-    registerDestructor(this, () => observer.disconnect());
-    scheduleOnce("afterRender", this, this.updateTargets);
-  }
-
-  updateTargets() {
+  @action
+  updateTargets(sidebar) {
     if (this.isDestroying || this.isDestroyed) {
       return;
     }
-    const elements = Array.from(
-      document.querySelectorAll(
-        '.sidebar-section[data-section-name="forum"], .sidebar-section[data-section-name="general-nav"]'
-      )
-    );
+    const elements = Array.from(sidebar.querySelectorAll(SECTION_SELECTOR));
     if (
       elements.length !== this.targets.length ||
-      elements.some((element, index) => element !== this.targets[index].element)
+      elements.some(
+        (element, index) =>
+          element !== this.targets[index].element ||
+          element.dataset.sectionName !== this.targets[index].name
+      )
     ) {
       this.targets = elements.map((element) => ({
         element,
@@ -69,19 +104,17 @@ export default class SidebarNewTopic extends Component {
 
   @action
   createTopic(category) {
-    if (
-      SelectTopicTypeModal &&
-      this.siteSettings.zlb_topic_type_selection_enabled
-    ) {
-      return this.modal.show(SelectTopicTypeModal, {
-        model: { category },
-      });
-    }
-
-    return this.composer.openNewTopic({ category });
+    return applyBehaviorTransformer(
+      "create-topic-button-click",
+      () => this.composer.openNewTopic({ category }),
+      { category }
+    );
   }
 
   <template>
+    {{#if this.currentUser}}
+      <span hidden {{observeSections this.updateTargets}}></span>
+    {{/if}}
     {{#each this.sections key="element" as |section|}}
       {{#in-element section.element insertBefore=null}}
         <div class="w-sidebar-new-topic">

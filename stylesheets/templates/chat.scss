@@ -3,7 +3,7 @@
 
 // Resets
 html.has-full-page-chat,
-html:has(body.zlb-community-lobby) {
+html:has(body.w-community-lobby) {
   background-color: var(--secondary) !important;
   background-image: none;
 
@@ -45,6 +45,10 @@ body.has-sidebar-page.has-full-page-chat #main-outlet-wrapper {
   .sidebar-footer-actions {
     background: transparent;
   }
+}
+
+.chat-message-thread-indicator {
+  border-radius: var(--d-border-radius);
 }
 
 // Styles for shadowy chat box view on desktop
@@ -97,6 +101,11 @@ body.has-sidebar-page.has-full-page-chat #main-outlet-wrapper {
 .chat-message-creator {
   &__members {
     padding-block: var(--space-1);
+
+    &:focus-within {
+      outline-color: var(--d-link-color);
+      outline-offset: 2px;
+    }
 
     .modal.chat-modal-new-message.--quick-palette & {
       padding-block: var(--space-1);

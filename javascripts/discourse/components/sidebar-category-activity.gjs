@@ -1,47 +1,30 @@
 import Component from "@glimmer/component";
-import { tracked } from "@glimmer/tracking";
-import { registerDestructor } from "@ember/destroyable";
+import { array } from "@ember/helper";
 import { service } from "@ember/service";
 import { themePrefix } from "virtual:theme";
 import { i18n } from "discourse-i18n";
 
-export default class SidebarCategoryActivity extends Component {
-  @service currentUser;
-  @service topicTrackingState;
+class CategoryActivityBadge extends Component {
+  @service wiblioSidebarActivity;
 
-  @tracked hasUpdates = false;
-
-  constructor() {
-    super(...arguments);
-
-    if (!this.currentUser) {
-      return;
-    }
-
-    this.refresh();
-    const callbackId = this.topicTrackingState.onStateChange(() =>
-      this.refresh()
-    );
-    registerDestructor(this, () =>
-      this.topicTrackingState.offStateChange(callbackId)
-    );
-  }
-
-  refresh() {
-    this.hasUpdates =
-      this.topicTrackingState.countNewAndUnread({
-        categoryId: this.args.suffixArgs.categoryId,
-      }) > 0;
-  }
+  activity = this.wiblioSidebarActivity.subscribe(this, this.args.categoryId);
 
   <template>
-    {{#if this.hasUpdates}}
+    {{#if this.activity.hasUpdates}}
       <span
+        aria-label={{i18n (themePrefix "sidebar_category_activity")}}
         class="w-sidebar-category-activity"
         role="img"
-        aria-label={{i18n (themePrefix "sidebar_category_activity")}}
         title={{i18n (themePrefix "sidebar_category_activity")}}
       ></span>
     {{/if}}
   </template>
 }
+
+const SidebarCategoryActivity = <template>
+  {{#each (array @suffixArgs.categoryId) as |categoryId|}}
+    <CategoryActivityBadge @categoryId={{categoryId}} />
+  {{/each}}
+</template>;
+
+export default SidebarCategoryActivity;

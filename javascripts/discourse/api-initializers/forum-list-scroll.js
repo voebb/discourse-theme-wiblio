@@ -1,8 +1,11 @@
 import { apiInitializer } from "discourse/lib/api";
 import { headerOffset } from "discourse/lib/offset-calculator";
+import createForumScrollIntent from "../lib/forum-scroll-intent";
 
 export default apiInitializer((api) => {
-  let navigationPending = false;
+  const intent = createForumScrollIntent();
+  const router = api.container.lookup("service:router");
+  router.on("routeWillChange", intent.transitionStarted);
 
   document.addEventListener(
     "click",
@@ -19,11 +22,11 @@ export default apiInitializer((api) => {
       }
 
       const link = event.target.closest(
-        ".list-controls a[href], .w-forum-breadcrumbs a[href], .zlb-community-category-header .zlb-community-expander a[href]"
+        ".list-controls a[href], .w-forum-breadcrumbs a[href], .w-community-category-header .w-community-expander a[href]"
       );
       if (
         !link ||
-        !document.querySelector(".zlb-community-category-header") ||
+        !document.querySelector(".w-community-category-header") ||
         link.hasAttribute("download") ||
         (link.target && link.target !== "_self")
       ) {
@@ -31,24 +34,39 @@ export default apiInitializer((api) => {
       }
 
       const destination = new URL(link.href);
-      navigationPending =
+      if (
         destination.origin === window.location.origin &&
         (destination.pathname !== window.location.pathname ||
-          destination.search !== window.location.search);
+          destination.search !== window.location.search)
+      ) {
+        intent.record(destination.pathname + destination.search);
+      }
     },
     { capture: true }
   );
 
-  api.onPageChange(() => {
-    if (!navigationPending) {
+  api.onPageChange((url) => {
+    const destination = new URL(
+      url || window.location.href,
+      window.location.origin
+    );
+    const locationKey = destination.pathname + destination.search;
+    const isCurrent = intent.complete(locationKey);
+    if (!isCurrent) {
       return;
     }
-    navigationPending = false;
 
     // Wait until the new list and its sticky controls have their final layout.
     requestAnimationFrame(() => {
+      if (
+        !isCurrent() ||
+        window.location.pathname + window.location.search !== locationKey
+      ) {
+        return;
+      }
+
       const list = document.querySelector("#list-area");
-      if (!list || !document.querySelector(".zlb-community-category-header")) {
+      if (!list || !document.querySelector(".w-community-category-header")) {
         return;
       }
 

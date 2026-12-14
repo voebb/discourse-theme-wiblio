@@ -58,18 +58,43 @@
   }
 }
 
-.fc-toolbar-title {
-  position: absolute;
-  top: 3.5rem;
-  left: var(--space-3);
+.fc.fc-media-screen .fc-header-toolbar {
+  flex-wrap: wrap;
+  gap: var(--space-3);
 
-  @include viewport.from(md) {
-    left: var(--space-4);
-    font-size: var(--font-up-2) !important;
+  .fc-toolbar-chunk {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    align-items: center;
+    row-gap: var(--space-2);
+
+    &:has(> .fc-toolbar-title) {
+      order: -1;
+
+      @include viewport.from(md) {
+        flex-basis: 100%;
+      }
+    }
   }
 
-  @include viewport.from(lg) {
-    left: var(--space-5);
+  @include viewport.until(sm) {
+    .fc-button-group:has(.fc-timeGridDay-button) {
+      margin-inline-start: 0;
+      gap: var(--space-1);
+
+      > .fc-button.fc-button-primary {
+        padding-inline: var(--space-2);
+      }
+    }
+  }
+
+  .fc-toolbar-title {
+    overflow-wrap: anywhere;
+
+    @include viewport.from(md) {
+      font-size: var(--font-up-2);
+    }
   }
 }
 

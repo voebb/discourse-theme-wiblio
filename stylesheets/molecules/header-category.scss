@@ -1,11 +1,11 @@
-.zlb-community-category-header {
+.w-community-category-header {
   width: 100%;
   padding-block-end: 0;
 
-  .zlb-community-header {
+  .w-community-header {
     overflow: visible;
 
-    .zlb-community-category-icon {
+    .w-community-category-icon {
       position: absolute;
       top: calc(var(--space-11) * -1);
       left: 0;
@@ -13,4 +13,8 @@
       width: var(--space-6);
     }
   }
+}
+
+#main-outlet:has(.global-notice .alert) .w-community-category-header {
+  margin-block-end: var(--space-4);
 }

@@ -10,10 +10,7 @@
   );
   --w-box-shadow-color: light-dark(var(--primary), var(--primary-medium));
   --w-overlay: oklch(from var(--secondary) l c h / 0.8);
-  --w-link-color-hover: light-dark(
-    oklch(from var(--tertiary) calc(l * 0.97) calc(c * 1.2) h),
-    oklch(from var(--tertiary) calc(l * 0.15) calc(c * 0.7) h)
-  );
+  --w-link-color-hover: var(--primary);
   --w-hover-neutral: light-dark(var(--primary-low), transparent);
   --w-secondary-soft: light-dark(var(--primary), var(--primary-very-high));
 
@@ -23,8 +20,8 @@
   --d-selected-hover: var(--tertiary-medium);
   --d-content-background: var(--secondary);
   --d-link-color: light-dark(
-    oklch(from var(--tertiary) calc(l * 0.92) calc(c * 1.2) h),
-    oklch(from var(--tertiary) calc(l * 0.7) calc(c * 1.2) h)
+    oklch(from var(--tertiary) 43% calc(c * 0.75) h),
+    oklch(from var(--tertiary) 83% calc(c * 0.75) h)
   );
   --content-border-color: var(--primary-low-mid);
   --content-border-color-hover: var(--tertiary-high);

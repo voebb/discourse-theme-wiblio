@@ -19,3 +19,18 @@ p > a,
 #email-login-link {
   @include mixins.link;
 }
+
+.office-category-documents {
+  &__open,
+  &__sources li > a:first-child {
+    &:is(:hover, :focus-visible) {
+      color: var(--secondary);
+      background-color: var(--d-link-color);
+      border-radius: var(--space-1);
+      box-shadow: 0 0 0 2px var(--d-link-color);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.15em;
+    }
+  }
+}

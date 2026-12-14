@@ -5,14 +5,16 @@ import dReplaceEmoji from "discourse/ui-kit/helpers/d-replace-emoji";
 import { i18n } from "discourse-i18n";
 
 export default <template>
-  <td class="zlb-community-card w-community-card w-dashboard-pinned-topic">
+  <td
+    class="w-community-card w-community-card--overlay w-dashboard-pinned-topic"
+  >
     <div class="w-dashboard-pinned-topic__welcome">
       <span aria-hidden="true">{{dReplaceEmoji ":wave:"}}</span>
       <span class="w-dashboard-pinned-topic__welcome-label">{{i18n
           (themePrefix "dashboard_welcome")
         }}</span>
     </div>
-    <h3 class="zlb-community-card__title">
+    <h3 class="w-community-card__title">
       <TopicLink
         @topic={{@topic}}
         class="w-dashboard-pinned-topic__link raw-link raw-topic-link"

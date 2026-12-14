@@ -30,7 +30,7 @@ html {
   }
 
   &:not(.wiblio-neutral-palette, .has-full-page-chat, .static-*):has(
-      > body.zlb-community-sidebar-restricted
+      > body.w-community-sidebar-restricted
     ) {
     background-image: light-dark(url($bg_image_url), none);
     background-size: cover;
@@ -39,8 +39,19 @@ html {
     background-attachment: fixed;
   }
 
-  &:has(> body.static-tos, > body.static-privacy, > body.static-imprint) {
+  &:has(
+    > body.about-page,
+    > body.static-guidelines,
+    > body.static-faq,
+    > body.static-tos,
+    > body.static-privacy,
+    > body.static-imprint
+  ) {
     --w-html-background: light-dark(var(--highlight), var(--highlight-low));
+
+    &.wiblio-neutral-palette {
+      --w-html-background: #efcf71;
+    }
   }
 }
 

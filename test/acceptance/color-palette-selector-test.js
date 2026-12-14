@@ -1,4 +1,4 @@
-import { click, visit } from "@ember/test-helpers";
+import { click, settled, visit } from "@ember/test-helpers";
 import { test } from "qunit";
 import cookie, { removeCookie } from "discourse/lib/cookie";
 import Session from "discourse/models/session";
@@ -61,6 +61,50 @@ for (const loggedIn of [false, true]) {
         assert
           .dom(".interface-color-selector__neutral-option")
           .doesNotExist("the menu closes");
+      });
+
+      test("the current color mode describes the Neutral palette", async function (assert) {
+        const neutralScheme = document.createElement("link");
+        neutralScheme.className = "light-scheme";
+        neutralScheme.dataset.schemeId = "103";
+        document.head.prepend(neutralScheme);
+
+        try {
+          await visit("/latest");
+          this.owner
+            .lookup("service:interface-color")
+            .forceLightMode({ flipStylesheets: false });
+          await settled();
+
+          assert
+            .dom(".interface-color-selector")
+            .hasAttribute("data-current-mode", "neutral")
+            .hasAttribute("aria-label", /Neutral/i);
+        } finally {
+          neutralScheme.remove();
+        }
+      });
+
+      test("Dark is reported while Neutral remains the light palette", async function (assert) {
+        const neutralScheme = document.createElement("link");
+        neutralScheme.className = "light-scheme";
+        neutralScheme.dataset.schemeId = "103";
+        document.head.prepend(neutralScheme);
+
+        try {
+          await visit("/latest");
+          this.owner
+            .lookup("service:interface-color")
+            .forceDarkMode({ flipStylesheets: false });
+          await settled();
+
+          assert
+            .dom(".interface-color-selector")
+            .hasAttribute("data-current-mode", "dark")
+            .hasAttribute("aria-label", /Dark/i);
+        } finally {
+          neutralScheme.remove();
+        }
       });
 
       for (const mode of ["light", "dark", "auto"]) {

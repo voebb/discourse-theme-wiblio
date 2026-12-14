@@ -74,6 +74,14 @@
 
           .sidebar-section-header-button {
             height: 100%;
+
+            // This button overlaps the label to extend the click target.
+            background-color: transparent;
+
+            &:focus-visible {
+              outline: 2px solid currentcolor;
+              outline-offset: -2px;
+            }
           }
         }
 
@@ -83,7 +91,7 @@
             flex-direction: row-reverse;
           }
 
-          .sidebar-section-header-text .zlb-community-sidebar__logo {
+          .sidebar-section-header-text .w-community-sidebar__logo {
             display: none;
           }
 
@@ -113,6 +121,7 @@
         &[data-section-name="chat-dms"],
         &[data-section-name="categories"] {
           position: relative;
+          flex-shrink: 0;
 
           .sidebar-section-content {
             max-height: calc(100% - var(--d-sidebar-row-height));
@@ -123,8 +132,18 @@
 
         // Place buttons at content end
         &[data-section-name="categories"] {
+          --w-category-config-height: 0px;
+
+          &:has(
+            [data-list-item-name="configure-default-navigation-menu-categories"]
+          ) {
+            --w-category-config-height: var(--d-sidebar-row-height);
+          }
+
           .sidebar-section-content {
-            padding-block-end: calc(var(--d-sidebar-row-height) * 2);
+            padding-block-end: calc(
+              var(--d-sidebar-row-height) + var(--w-category-config-height)
+            );
           }
 
           .sidebar-section-link-wrapper[data-list-item-name="all-categories"],
@@ -132,7 +151,7 @@
             position: absolute;
             z-index: 1;
             inset-inline: 0;
-            inset-block-end: var(--d-sidebar-row-height);
+            inset-block-end: var(--w-category-config-height);
             border-block-start: 1px solid var(--w-box-shadow-color);
             background: var(--w-html-background);
 
@@ -151,6 +170,13 @@
         &[data-section-name="chat-dms"] {
           max-height: 25rem;
 
+          // The action belongs to the header in the DOM but sits at the bottom.
+          .sidebar-section-header-wrapper:has(
+            .sidebar-section-header-button:is(:hover, :focus)
+          ) {
+            background-color: transparent;
+          }
+
           .sidebar-section-header-button {
             position: absolute;
             z-index: 1;
@@ -162,11 +188,15 @@
             padding-inline: var(--d-sidebar-row-horizontal-padding);
             border-block-start: 1px solid var(--w-box-shadow-color);
             border-radius: 0;
-            background-color: var(--w-html-background);
+            background-color: transparent;
             font-size: var(--font-0);
 
             .discourse-no-touch & {
               opacity: 1;
+            }
+
+            &:is(:hover, :focus-visible) {
+              background-color: var(--d-sidebar-highlight-background);
             }
 
             &::after {
@@ -182,7 +212,7 @@
 
           .sidebar-section-content {
             max-height: calc(25rem - 2 * var(--d-sidebar-row-height));
-            padding-block-end: var(--d-sidebar-row-height);
+            margin-block-end: var(--d-sidebar-row-height);
           }
 
           &.sidebar-section--collapsed .sidebar-section-header-button {
@@ -220,7 +250,7 @@
             opacity: 1;
           }
 
-          &-dropdown-btn {
+          &-dropdown {
             opacity: 1;
           }
         }
@@ -273,6 +303,7 @@
     }
   }
 
+  .w-community-create-link,
   .sidebar__panel-switch-button {
     @include mixins.button-special(var(--space-1));
     margin-block-end: 0;
@@ -281,6 +312,20 @@
     &:hover {
       background-color: var(--d-sidebar-highlight-background) !important;
     }
+  }
+
+  .sidebar__panel-switch-button {
+    margin-inline: var(--space-2);
+
+    body:not(.w-community-sidebar-restricted, .has-full-page-chat)
+      &
+      + .sidebar-footer-wrapper:has(.w-community-create-link) {
+      padding-block-start: var(--space-2);
+    }
+  }
+
+  .w-community-create-link {
+    width: 100%;
   }
 
   .sidebar-footer-actions {
@@ -292,8 +337,8 @@
   }
 
   body:not(
-      .zlb-community-sidebar-restricted,
-      .has-full-page-chat.w-zlb-community-chat-sidebar
+      .w-community-sidebar-restricted,
+      .has-full-page-chat.w-community-chat-sidebar
     )
     & {
     .sidebar-section[data-section-name="chat-channels"],
@@ -308,6 +353,11 @@
   }
 }
 
+body.has-full-page-chat .w-community-create-link,
+body.w-community-sidebar-restricted .w-community-create-link {
+  display: none;
+}
+
 // Section header active state
 body.w-sidebar-forum-active
   #d-sidebar
@@ -318,16 +368,19 @@ body.w-sidebar-general-nav-active
   .sidebar-section-header-wrapper {
     --d-sidebar-header-color: var(--d-sidebar-active-color);
     --d-sidebar-header-icon-color: var(--d-sidebar-active-color);
-    background-color: var(--d-sidebar-active-background);
 
-    &:hover {
-      --d-sidebar-header-color: initial;
-      --d-sidebar-header-icon-color: initial;
-      background-color: var(--d-sidebar-highlight-background);
+    &,
+    &:hover,
+    &:focus-within {
+      background-color: var(--d-sidebar-active-background);
     }
 
-    .sidebar-section-header-button .w-general-nav-logo {
-      --d-sidebar-header-icon-color: var(--d-sidebar-active-color);
+    .sidebar-section-header-button {
+      color: var(--d-sidebar-active-color);
+
+      .d-icon {
+        color: inherit;
+      }
     }
 
     .sidebar-section-header-collapsable {

@@ -9,13 +9,30 @@ import { updateColorSchemeCookie } from "discourse/lib/color-scheme-picker";
 import DButton from "discourse/ui-kit/d-button";
 import DDropdownMenu from "discourse/ui-kit/d-dropdown-menu";
 import { i18n } from "discourse-i18n";
-import { wiblioColorPalette } from "../lib/wiblio-color-palettes";
+import {
+  isNeutralPalette,
+  wiblioColorPalette,
+} from "../lib/wiblio-color-palettes.js";
 
 export default class WiblioColorSelector extends InterfaceColorSelector {
   @service site;
 
   get currentMode() {
-    return this.interfaceColor.colorMode || "auto";
+    const { colorMode, darkModeActive, darkModeForced, lightModeForced } =
+      this.interfaceColor;
+    const mode = colorMode || "auto";
+    const isDark =
+      darkModeActive ??
+      (darkModeForced ||
+        (!lightModeForced &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches));
+    return !isDark && isNeutralPalette(this.site) ? "neutral" : mode;
+  }
+
+  get currentModeLabel() {
+    return this.currentMode === "neutral"
+      ? i18n(themePrefix("neutral_palette"))
+      : i18n(`sidebar.footer.interface_color_selector.${this.currentMode}`);
   }
 
   get options() {
@@ -70,17 +87,17 @@ export default class WiblioColorSelector extends InterfaceColorSelector {
     {{#if this.interfaceColor.selectorAvailableInHeader}}
       <li class="header-dropdown-toggle header-color-scheme-toggle">
         <DMenu
-          @icon={{this.selectorIcon}}
-          @triggerClass="btn-flat sidebar-footer-actions-button"
-          @identifier="interface-color-selector"
+          class="interface-color-selector icon"
+          data-current-mode={{this.currentMode}}
           @animated={{false}}
           @ariaLabel={{i18n
             "sidebar.footer.interface_color_selector.aria_label"
-            mode=this.currentMode
+            mode=this.currentModeLabel
           }}
+          @icon={{this.selectorIcon}}
+          @identifier="interface-color-selector"
           @title={{i18n "sidebar.footer.interface_color_selector.title"}}
-          class="interface-color-selector icon"
-          data-current-mode={{this.currentMode}}
+          @triggerClass="btn-flat sidebar-footer-actions-button"
         >
           <:content as |dMenu|>
             <DDropdownMenu as |dropdown|>
@@ -88,9 +105,9 @@ export default class WiblioColorSelector extends InterfaceColorSelector {
                 <dropdown.item>
                   <DButton
                     class="interface-color-selector__{{option.mode}}-option"
+                    @action={{fn this.selectMode option.mode dMenu}}
                     @icon={{option.icon}}
                     @translatedLabel={{option.label}}
-                    @action={{fn this.selectMode option.mode dMenu}}
                   />
                 </dropdown.item>
               {{/each}}

@@ -5,16 +5,16 @@
 general navigation uses `zlb_community_nav_category`. Only signed-in users with
 topic creation permission in the target category see the button.
 
-When `zlb-topic-type-selection` is available and enabled, the button opens its
-`SelectTopicTypeModal` with the section's main category. The plugin handles the
-selected topic type and passes that category to the composer. The modal import is
-optional; without the plugin or when disabled, the button calls the composer
-service's `openNewTopic({ category })`, preserving standard draft handling.
+The sidebar uses Discourse's `create-topic-button-click` hook with the section's
+main category. When enabled, `wiblio-topic-type-selection` opens the same
+selection as the forum and the dashboard. Without a handler, the button calls
+`openNewTopic({ category })`, preserving standard draft handling.
 
-Section has no footer outlet, so Ember
-portals append the footer to each section. A mutation observer tracks replaced
-sidebar elements, including the mobile menu, and disconnects on destruction.
-The theme stylesheet hides the footer when its section is collapsed.
+The `after-sidebar-sections` outlet mounts the component inside each desktop or
+mobile sidebar. Ember portals append the footer to the matching sections.
+A mutation observer watches that sidebar for replaced sections and disconnects
+when the outlet is removed. The theme stylesheet hides the footer when its
+section is collapsed.
 
 Keep the header button width, collapse button offset, and header separator scoped
 to the `forum` and `general-nav` sections. These rules implement their category

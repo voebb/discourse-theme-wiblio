@@ -24,7 +24,7 @@ export default apiInitializer((api) => {
     // Body state also applies when the mobile sidebar is opened after navigation.
     document.body.classList.toggle(
       "w-sidebar-forum-active",
-      categoryIds.has(Number(communityCategoryService.communityCategoryId))
+      categoryIds.has(Number(communityCategoryService?.communityCategoryId))
     );
     document.body.classList.toggle(
       "w-sidebar-general-nav-active",

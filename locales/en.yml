@@ -12,6 +12,7 @@ en:
   back_to_top: "Back to top"
   back_to_community: "Community"
   dashboard_welcome: "Welcome!"
+  dashboard_topic_list_heading: "What the community says:"
   hot_nav_label: "Most discussed"
   tos: "Terms"
   privacy: "Privacy"
@@ -22,6 +23,9 @@ en:
   posted: "posted"
   by_username: "by @%{username}"
   replied: "Last activity\u00a0"
+  assigned_to_topic: "Topic assigned to %{name}"
+  assigned_to_post: "Post assigned to %{name}"
+  assigned_to_numbered_post: "Post #%{postNumber} assigned to %{name}"
   vote_count:
     one: "%{count} vote"
     other: "%{count} votes"
