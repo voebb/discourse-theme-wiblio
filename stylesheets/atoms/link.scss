@@ -11,6 +11,11 @@
 
   li a {
     @include mixins.link-highlight;
+
+    &:is(:hover, :focus-visible) {
+      background-color: var(--primary);
+      color: var(--secondary);
+    }
   }
 }
 

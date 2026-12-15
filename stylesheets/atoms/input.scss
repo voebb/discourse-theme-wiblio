@@ -6,6 +6,14 @@
   --d-input-focused-color: var(--primary);
 }
 
+// Keep native validation, but don't flag a required field on first focus.
+.w-community-create__field input:focus:required:invalid:not(:user-invalid) {
+  color: var(--d-input-text-color);
+  border-color: var(--d-input-focused-color);
+  outline: 2px solid var(--d-input-focused-color);
+  outline-offset: -2px;
+}
+
 input[type="checkbox"],
 input[type="radio"] {
   accent-color: var(--tertiary-high);

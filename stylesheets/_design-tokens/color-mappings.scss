@@ -52,5 +52,9 @@
 }
 
 :root.wiblio-neutral-palette {
-  --w-html-background: var(--primary-low);
+  // Separate the page silhouette from white without changing cards or dark mode.
+  --w-html-background: light-dark(
+    color-mix(in srgb, var(--primary) 12%, var(--secondary)),
+    var(--primary-low)
+  );
 }

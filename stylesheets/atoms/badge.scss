@@ -34,7 +34,20 @@
 
 .topic-post-badges .badge-notification {
   background: transparent !important;
-  color: var(--primary-very-low) !important;
+  color: var(--primary) !important;
+
+  // New users get a text label in addition to the dot. Keep the link's
+  // accessible name and its hit area, without affecting unread counts.
+  &.new-topic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--space-5);
+    min-height: var(--space-5);
+    padding: 0;
+    font-size: 0;
+    vertical-align: middle;
+  }
 
   &::before {
     background-color: var(--d-sidebar-link-badge-color);

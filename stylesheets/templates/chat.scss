@@ -51,6 +51,34 @@ body.has-sidebar-page.has-full-page-chat #main-outlet-wrapper {
   border-radius: var(--d-border-radius);
 }
 
+// The drawer shares components with full-page chat and the community lobby.
+.chat-drawer-container {
+  .empty-state__container:is(.--empty-channels-list, .--chat-channel) {
+    min-width: 0;
+
+    .empty-state {
+      box-sizing: border-box;
+      max-width: 100%;
+      padding-inline: var(--space-6);
+    }
+
+    .empty-state__title,
+    .empty-state__body,
+    .empty-state__tip-text {
+      max-width: 34ch;
+      margin-inline: auto;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .channels-list-container .chat-channel-row {
+    height: auto;
+    min-height: var(--space-11);
+    padding-block: var(--space-1);
+  }
+}
+
 // Styles for shadowy chat box view on desktop
 @include viewport.from("sm") {
   html.has-full-page-chat {
