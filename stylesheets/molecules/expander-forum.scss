@@ -12,9 +12,13 @@
 
   &:not([open]) {
     border-radius: var(--w-border-radius-full);
+  }
 
-    .w-community-expander__summary {
-      border-color: transparent;
+  &[open] > .w-community-expander__summary {
+    border-bottom-color: var(--w-box-shadow-color);
+
+    &:hover {
+      border-bottom-color: var(--content-border-color-hover);
     }
   }
 
@@ -24,13 +28,12 @@
   }
 
   .w-community-expander__summary {
-    border-bottom: 1px solid var(--w-box-shadow-color);
+    border-bottom: 1px solid transparent;
     transition: var(--w-transition);
     gap: var(--space-2);
 
     &:hover {
       background-color: var(--d-hover);
-      border-color: var(--content-border-color-hover);
     }
 
     .w-forum-category-reset:hover {

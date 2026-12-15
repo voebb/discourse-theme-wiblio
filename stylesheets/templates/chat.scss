@@ -73,9 +73,7 @@ body.has-sidebar-page.has-full-page-chat #main-outlet-wrapper {
   }
 
   .channels-list-container .chat-channel-row {
-    height: auto;
-    min-height: var(--space-11);
-    padding-block: var(--space-1);
+    margin-inline: 0;
   }
 }
 
