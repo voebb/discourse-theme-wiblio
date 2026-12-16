@@ -25,7 +25,7 @@ jobs:
         id: resolve
         env:
           GH_TOKEN: ${{ github.token }}
-          MINIMUM: "2026.11"
+          MINIMUM: "2026.12"
         shell: bash
         run: |
           set -euo pipefail
