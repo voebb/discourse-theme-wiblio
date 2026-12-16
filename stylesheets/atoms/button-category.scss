@@ -58,7 +58,7 @@
     border-color: var(--content-border-color);
   }
 
-  .w-community-category-box__documents {
+  button.w-community-category-box__documents {
     min-height: max(32px, 2rem);
     color: var(--d-link-color);
     font-weight: 600;
@@ -70,7 +70,8 @@
 }
 
 .w-community-category-button:focus-visible,
-.w-community-category-box .w-community-category-box__documents:focus-visible {
+.w-community-category-box
+  button.w-community-category-box__documents:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: -2px;
 }
