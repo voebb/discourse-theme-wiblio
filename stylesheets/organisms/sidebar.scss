@@ -39,6 +39,16 @@
         padding-block: 0;
         min-height: var(--d-sidebar-row-height);
 
+        &[data-section-name="wiblio-logo"]:has(
+            + [data-section-name="wiblio-wiki"]
+          ) {
+          margin-block-end: 0;
+        }
+
+        &[data-section-name="wiblio-logo"] + [data-section-name="wiblio-wiki"] {
+          margin-block-start: 0;
+        }
+
         &[data-section-name="community-nav"] {
           --d-sidebar-vertical-gap: var(--space-1);
           margin-block-start: 0;
@@ -303,29 +313,22 @@
     }
   }
 
-  .w-community-create-link,
+  .w-community-create-link {
+    @include mixins.button-special(var(--space-4));
+  }
+
   .sidebar__panel-switch-button {
     @include mixins.button-special(var(--space-1));
-    margin-block-end: 0;
+  }
+
+  .w-community-create-link,
+  .sidebar__panel-switch-button {
+    margin-inline: var(--space-2);
     background-color: light-dark(var(--w-html-background), initial);
 
     &:hover {
       background-color: var(--d-sidebar-highlight-background) !important;
     }
-  }
-
-  .sidebar__panel-switch-button {
-    margin-inline: var(--space-2);
-
-    body:not(.w-community-sidebar-restricted, .has-full-page-chat)
-      &
-      + .sidebar-footer-wrapper:has(.w-community-create-link) {
-      padding-block-start: var(--space-2);
-    }
-  }
-
-  .w-community-create-link {
-    width: 100%;
   }
 
   .sidebar-footer-actions {
