@@ -58,14 +58,17 @@
     border-color: var(--content-border-color);
   }
 
-  button.w-community-category-box__documents {
+  :is(button, span).w-community-category-box__documents {
     min-height: max(32px, 2rem);
-    color: var(--d-link-color);
-    font-weight: 600;
 
     @media (pointer: coarse) {
       min-height: 44px;
     }
+  }
+
+  button.w-community-category-box__documents {
+    color: var(--d-link-color);
+    font-weight: 600;
   }
 }
 
