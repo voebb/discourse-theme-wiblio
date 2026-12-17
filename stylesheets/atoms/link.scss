@@ -1,5 +1,17 @@
 @use "_design-tokens/mixins";
 
+// Tags and card arrows use the default link color for their own hover states.
+a[href]:not(
+    .discourse-tag,
+    .w-community-card-link,
+    .w-community-card__link,
+    .w-dashboard-pinned-topic__link
+  ) {
+  &:is(:hover, :focus-visible) {
+    --d-link-color: var(--w-link-color-hover);
+  }
+}
+
 .w-legal-links {
   display: flex;
   flex-flow: row wrap;
