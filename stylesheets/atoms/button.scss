@@ -66,6 +66,12 @@
   border-radius: var(--d-button-border-radius);
 }
 
+// Discourse uses the filled button's background tokens as foreground colors here.
+.btn-transparent.--primary {
+  --d-button-primary-bg-color: var(--d-link-color);
+  --d-button-primary-bg-color--hover: var(--w-link-color-hover);
+}
+
 .btn-transparent.--danger {
   color: var(--d-button-danger-text-color) !important;
 }
