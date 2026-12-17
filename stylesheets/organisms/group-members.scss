@@ -69,14 +69,17 @@
 
   .directory-table__cell--added {
     grid-area: added;
+    text-align: start;
   }
 
   .directory-table__cell--last-posted {
     grid-area: last-posted;
+    text-align: center;
   }
 
   .directory-table__cell--last-seen {
     grid-area: last-seen;
+    text-align: end;
   }
 
   .group-member-dropdown summary,
@@ -114,14 +117,27 @@
   .directory-table__cell--last-seen {
     display: flex;
     flex-direction: column;
-    align-items: end;
     justify-content: end;
     align-self: stretch;
-    text-align: end;
     overflow-wrap: anywhere;
 
+    .directory-table__label,
     .directory-table__value {
-      align-self: end;
+      align-self: stretch;
+    }
+
+    .directory-table__label {
+      flex: none;
+      padding: 0;
+      white-space: normal;
+
+      span {
+        margin: 0;
+        white-space: normal;
+      }
+    }
+
+    .directory-table__value {
       max-width: 100%;
       white-space: normal;
       font-size: var(--font-down-1);

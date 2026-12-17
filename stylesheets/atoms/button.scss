@@ -82,7 +82,9 @@
 }
 
 // Events
-.discourse-post-event .event-header .btn.more-dropdown {
+.discourse-post-event
+  .event-header
+  .btn:is(.more-dropdown, .discourse-post-event-close) {
   box-sizing: border-box;
   width: var(--space-8);
   height: var(--space-8);
