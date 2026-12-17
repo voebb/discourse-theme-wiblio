@@ -1,4 +1,4 @@
-# wiblio
+# Wiblio
 
 ## Color palettes
 
