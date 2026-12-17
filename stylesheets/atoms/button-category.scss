@@ -58,19 +58,24 @@
     border-color: var(--content-border-color);
   }
 
-  .w-community-category-box__documents {
-    min-height: max(32px, 2rem);
-    color: var(--d-link-color);
-    font-weight: 600;
+  :is(button, span).w-community-category-box__documents {
+    min-height: calc(var(--space-5) + 2px);
+    padding: 0 var(--space-2);
 
     @media (pointer: coarse) {
       min-height: 44px;
     }
   }
+
+  button.w-community-category-box__documents {
+    color: var(--d-link-color);
+    font-weight: 600;
+  }
 }
 
 .w-community-category-button:focus-visible,
-.w-community-category-box .w-community-category-box__documents:focus-visible {
+.w-community-category-box
+  button.w-community-category-box__documents:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: -2px;
 }

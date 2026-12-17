@@ -1,7 +1,7 @@
 @use "_design-tokens/mixins";
 
 .group-members {
-  --member-action-size: var(--space-8);
+  --member-action-size: var(--space-10);
   margin: 0;
   padding-block-start: var(--w-card-padding);
 
@@ -10,7 +10,7 @@
   }
 
   .directory-table__body {
-    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
     gap: var(--space-10) var(--space-12);
   }
 
@@ -22,7 +22,7 @@
       [user-end actions-start] repeat(2, minmax(0, 1fr))
       [actions-end chat-start status-start last-posted-end last-seen-start] repeat(
         4,
-        minmax(0, 1fr)
+        minmax(0, 1.25fr)
       )
       [chat-end status-end last-seen-end];
     grid-template-rows:
@@ -69,14 +69,17 @@
 
   .directory-table__cell--added {
     grid-area: added;
+    text-align: start;
   }
 
   .directory-table__cell--last-posted {
     grid-area: last-posted;
+    text-align: center;
   }
 
   .directory-table__cell--last-seen {
     grid-area: last-seen;
+    text-align: end;
   }
 
   .group-member-dropdown summary,
@@ -112,8 +115,37 @@
   .directory-table__cell--added,
   .directory-table__cell--last-posted,
   .directory-table__cell--last-seen {
+    display: flex;
     flex-direction: column;
-    align-items: start;
+    justify-content: end;
+    align-self: stretch;
+    overflow-wrap: anywhere;
+
+    .directory-table__label,
+    .directory-table__value {
+      align-self: stretch;
+    }
+
+    .directory-table__label {
+      flex: none;
+      padding: 0;
+      white-space: normal;
+
+      span {
+        margin: 0;
+        white-space: normal;
+      }
+    }
+
+    .directory-table__value {
+      max-width: 100%;
+      white-space: normal;
+      font-size: var(--font-down-1);
+    }
+
+    &.directory-table__cell--empty {
+      display: none;
+    }
   }
 
   .directory-table__label {
@@ -131,7 +163,7 @@
     flex-direction: column;
   }
 
-  .avatar {
+  .group-member .user-image img.avatar {
     block-size: 6.25rem;
     inline-size: 6.25rem;
   }

@@ -32,7 +32,7 @@
   align-items: center;
   transition: border-color 0.2s ease;
 
-  &:hover {
+  &:is(a[href], button, [role="link"], [role="button"]):hover {
     border: 1px solid var(--badge-category-border-hover) !important;
   }
 

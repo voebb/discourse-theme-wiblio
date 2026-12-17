@@ -43,6 +43,18 @@ export default class InlineChatButton extends Component {
   }
 
   <template>
+    {{#unless @outletArgs.member.last_posted_at}}
+      <div class="directory-table__cell directory-table__cell--last-posted">
+        <span class="directory-table__label">{{i18n "last_post"}}</span>
+        <span class="directory-table__value">-</span>
+      </div>
+    {{/unless}}
+    {{#unless @outletArgs.member.last_seen_at}}
+      <div class="directory-table__cell directory-table__cell--last-seen">
+        <span class="directory-table__label">{{i18n "last_seen"}}</span>
+        <span class="directory-table__value">-</span>
+      </div>
+    {{/unless}}
     {{#if this.canMessage}}
       <DButton
         class="btn-default chat-direct-message-btn"

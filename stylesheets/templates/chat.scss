@@ -75,6 +75,14 @@ body.has-sidebar-page.has-full-page-chat #main-outlet-wrapper {
   .channels-list-container .chat-channel-row {
     margin-inline: 0;
   }
+
+  .c-drawer-routes:is(.--channels, .--direct-messages) {
+    .c-navbar-container,
+    .chat-channel-divider,
+    .chat-channel-row {
+      padding-inline-start: var(--space-4);
+    }
+  }
 }
 
 // Styles for shadowy chat box view on desktop
