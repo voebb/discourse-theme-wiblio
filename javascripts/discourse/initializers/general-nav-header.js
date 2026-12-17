@@ -7,6 +7,42 @@ import DiscourseURL from "discourse/lib/url";
 import Category from "discourse/models/category";
 import SidebarCategoryActivity from "../components/sidebar-category-activity.gjs";
 
+function showCategoryActions(api) {
+  // Keep the native actions, permission checks and translated titles.
+  api.modifyClass(
+    "component:sidebar/section",
+    (Superclass) =>
+      class extends Superclass {
+        get showInlineHeaderActions() {
+          return (
+            this.args.sectionName === "categories" ||
+            super.showInlineHeaderActions
+          );
+        }
+
+        get isMultipleHeaderActions() {
+          return (
+            this.args.sectionName !== "categories" &&
+            super.isMultipleHeaderActions
+          );
+        }
+      }
+  );
+
+  api.modifyClass(
+    "component:sidebar/user/categories-section",
+    (Superclass) =>
+      class extends Superclass {
+        get headerActions() {
+          return super.headerActions.map((action) => ({
+            ...action,
+            icon: action.id === "new-category" ? "plus" : "pencil",
+          }));
+        }
+      }
+  );
+}
+
 function extendCommunitySections(api, siteSettings) {
   const panel = customPanels.find(({ key }) => key === "main");
   if (!panel) {
@@ -113,6 +149,7 @@ export default {
 
   initialize() {
     withPluginApi((api) => {
+      showCategoryActions(api);
       const siteSettings = api.container.lookup("service:site-settings");
       if (siteSettings.zlb_community_enabled) {
         // The community plugin registers its sections during instance initialization.

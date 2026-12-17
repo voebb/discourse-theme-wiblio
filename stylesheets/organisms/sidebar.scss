@@ -142,17 +142,65 @@
 
         // Place buttons at content end
         &[data-section-name="categories"] {
+          // The separator sits outside the height of the native link.
+          --w-category-row-height: calc(var(--d-sidebar-row-height) + 1px);
           --w-category-config-height: 0px;
+          --w-category-edit-height: 0px;
+          --w-category-new-height: 0px;
+          --w-category-actions-height: calc(
+            var(--w-category-edit-height) + var(--w-category-new-height) +
+              var(--w-category-config-height)
+          );
+
+          &:has([data-sidebar-action-id="edit-categories"]) {
+            --w-category-edit-height: var(--w-category-row-height);
+          }
+
+          &:has([data-sidebar-action-id="new-category"]) {
+            --w-category-new-height: var(--w-category-row-height);
+          }
+
+          [data-sidebar-action-id="new-category"] {
+            inset-block-end: calc(
+              var(--w-category-config-height) + var(--w-category-edit-height)
+            );
+          }
+
+          [data-sidebar-action-id="edit-categories"] {
+            inset-block-end: var(--w-category-config-height);
+          }
 
           &:has(
             [data-list-item-name="configure-default-navigation-menu-categories"]
           ) {
-            --w-category-config-height: var(--d-sidebar-row-height);
+            --w-category-config-height: var(--w-category-row-height);
+          }
+
+          .sidebar-section-header-button[data-sidebar-action-id] {
+            display: flex;
+            align-items: center;
+            height: var(--w-category-row-height);
+            padding-block: 0;
+            overflow: hidden;
+            background-color: var(--w-html-background);
+            font-size: var(--font-down-1-rem);
+            color: var(--d-sidebar-link-color);
+
+            &::after {
+              overflow: hidden;
+              white-space: nowrap;
+              text-overflow: ellipsis;
+            }
+
+            .d-icon {
+              flex: 0 0 var(--d-sidebar-section-link-prefix-width);
+              font-size: var(--d-sidebar-section-link-icon-size);
+            }
           }
 
           .sidebar-section-content {
             padding-block-end: calc(
-              var(--d-sidebar-row-height) + var(--w-category-config-height)
+              var(--w-category-row-height) + var(--w-category-actions-height)
             );
           }
 
@@ -161,7 +209,7 @@
             position: absolute;
             z-index: 1;
             inset-inline: 0;
-            inset-block-end: var(--w-category-config-height);
+            inset-block-end: var(--w-category-actions-height);
             border-block-start: 1px solid var(--w-box-shadow-color);
             background: var(--w-html-background);
 
@@ -175,11 +223,23 @@
           }
         }
 
-        // Place button at content end
         &[data-section-name="chat-channels"],
         &[data-section-name="chat-dms"] {
           max-height: 25rem;
 
+          .sidebar-section-header-button {
+            inset-block-end: 0;
+          }
+
+          .sidebar-section-content {
+            max-height: calc(25rem - 2 * var(--d-sidebar-row-height));
+            margin-block-end: var(--d-sidebar-row-height);
+          }
+        }
+
+        &[data-section-name="categories"],
+        &[data-section-name="chat-channels"],
+        &[data-section-name="chat-dms"] {
           // The action belongs to the header in the DOM but sits at the bottom.
           .sidebar-section-header-wrapper:has(
             .sidebar-section-header-button:is(:hover, :focus)
@@ -191,7 +251,6 @@
             position: absolute;
             z-index: 1;
             inset-inline: 0;
-            inset-block-end: 0;
             justify-content: flex-start;
             width: 100%;
             min-height: var(--d-sidebar-row-height);
@@ -218,11 +277,6 @@
                 --d-sidebar-section-link-prefix-margin-right
               );
             }
-          }
-
-          .sidebar-section-content {
-            max-height: calc(25rem - 2 * var(--d-sidebar-row-height));
-            margin-block-end: var(--d-sidebar-row-height);
           }
 
           &.sidebar-section--collapsed .sidebar-section-header-button {
