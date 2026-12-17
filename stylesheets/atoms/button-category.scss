@@ -59,7 +59,8 @@
   }
 
   :is(button, span).w-community-category-box__documents {
-    min-height: max(32px, 2rem);
+    min-height: calc(var(--space-5) + 2px);
+    padding: 0 var(--space-2);
 
     @media (pointer: coarse) {
       min-height: 44px;

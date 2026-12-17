@@ -29,6 +29,10 @@
     --d-button-transparent-text-color--hover: var(--d-header-icon-color--hover);
     width: var(--w-header-button-size);
     margin-inline-end: var(--space-4);
+
+    &:hover:not(:active) {
+      translate: 0 -2px;
+    }
   }
 
   .w-community-expander--user-list {

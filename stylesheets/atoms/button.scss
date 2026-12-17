@@ -82,6 +82,15 @@
 }
 
 // Events
+.discourse-post-event .event-header .btn.more-dropdown {
+  box-sizing: border-box;
+  width: var(--space-8);
+  height: var(--space-8);
+  padding: 0;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
 .fc {
   .fc-button:not([class*="fc-time"], [class*="fc-day"], [class*="fc-list"]) {
     border-radius: var(--w-border-radius-full);
