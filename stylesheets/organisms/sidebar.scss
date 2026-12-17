@@ -367,6 +367,7 @@
     }
   }
 
+  .w-admin-assistant,
   .w-community-create-link {
     @include mixins.button-special(var(--space-4));
   }
@@ -375,6 +376,7 @@
     @include mixins.button-special(var(--space-1));
   }
 
+  .w-admin-assistant,
   .w-community-create-link,
   .sidebar__panel-switch-button {
     margin-inline: var(--space-2);
