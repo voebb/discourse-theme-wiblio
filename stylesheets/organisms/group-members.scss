@@ -1,7 +1,7 @@
 @use "_design-tokens/mixins";
 
 .group-members {
-  --member-action-size: var(--space-8);
+  --member-action-size: var(--space-10);
   margin: 0;
   padding-block-start: var(--w-card-padding);
 
@@ -131,7 +131,7 @@
     flex-direction: column;
   }
 
-  .avatar {
+  .group-member .user-image img.avatar {
     block-size: 6.25rem;
     inline-size: 6.25rem;
   }
