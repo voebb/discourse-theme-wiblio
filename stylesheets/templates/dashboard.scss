@@ -1,5 +1,12 @@
 @use "lib/viewport";
 
+@include viewport.from(lg) {
+  #main-outlet:has(> .w-community-grid--dashboard) {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
 .w-community-grid {
   --heading-font-weight: 600;
   padding-bottom: 1px; // Keep the grid's bottom border visible.
@@ -15,7 +22,30 @@
     }
 
     @include viewport.from(lg) {
+      flex-grow: 1;
       align-items: stretch;
+
+      > .w-community-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-inline-size: 0;
+      }
+
+      .qa-dashboard-forum:has(.w-community-grid--forum) {
+        flex-grow: 1;
+        grid-template-rows: auto auto 1fr;
+
+        .w-community-card__content {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .w-community-grid--forum {
+          flex-grow: 1;
+          grid-auto-rows: 1fr;
+        }
+      }
     }
   }
 
