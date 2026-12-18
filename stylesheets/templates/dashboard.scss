@@ -33,8 +33,10 @@
       }
 
       .qa-dashboard-forum:has(.w-community-grid--forum) {
+        box-sizing: border-box;
         flex-grow: 1;
         grid-template-rows: auto auto 1fr;
+        max-block-size: var(--w-forum-max-height, none);
 
         .w-community-card__content {
           display: flex;
