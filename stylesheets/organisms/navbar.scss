@@ -75,6 +75,10 @@ body.scrolled {
   }
 }
 
+dialog.w-wiki-panel {
+  border-color: var(--content-border-color);
+}
+
 .d-header-icons .wiblio-review-button .btn.icon {
   width: var(--w-header-button-size);
   justify-content: center;

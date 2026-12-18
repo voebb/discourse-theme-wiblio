@@ -74,15 +74,37 @@
         // Position label
         &[data-section-name="forum"],
         &[data-section-name="general-nav"] {
+          .sidebar-section-link-content-text {
+            overflow: hidden;
+            mask-image: none;
+
+            .sidebar-section-label__text {
+              width: auto;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+          }
+
+          .w-sidebar-category-lock {
+            margin-inline-start: auto;
+            opacity: 0.65;
+          }
+
           .sidebar-section-header-collapsable {
             height: 100%;
-            margin-left: calc(
-              -70% + var(--font-down-1) +
-                var(--d-sidebar-section-link-prefix-margin-right)
+            margin-inline-start: calc(
+              -70% + var(--d-sidebar-section-link-prefix-width)
             );
           }
 
           .sidebar-section-header-button {
+            display: grid;
+            grid-template-columns: var(--d-sidebar-section-link-prefix-width);
+            place-items: center;
+            justify-content: start;
+            padding-inline: 0;
+            border-inline: 0;
             height: 100%;
 
             // This button overlaps the label to extend the click target.

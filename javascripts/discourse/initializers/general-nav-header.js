@@ -1,4 +1,5 @@
 import { schedule } from "@ember/runloop";
+import categoryStyleType from "discourse/lib/category-style-type";
 import escape from "discourse/lib/escape";
 import { getURLWithCDN } from "discourse/lib/get-url";
 import { withPluginApi } from "discourse/lib/plugin-api";
@@ -95,8 +96,33 @@ function extendCommunitySections(api, siteSettings) {
             },
           });
 
-          const categoryId = link.subcategory?.id;
-          if (categoryId && !link.suffixComponent) {
+          const category = link.subcategory;
+          if (!category) {
+            return link;
+          }
+
+          const type = categoryStyleType(category.styleType) || "square";
+          Object.defineProperties(link, {
+            prefixType: { configurable: true, value: type },
+            prefixValue: {
+              configurable: true,
+              value: type === "square" ? [category.color] : category[type],
+            },
+            prefixColor: { configurable: true, value: category.color },
+            suffixType: { configurable: true, value: "icon" },
+            suffixValue: {
+              configurable: true,
+              value: category.read_restricted
+                ? "category.restricted"
+                : undefined,
+            },
+            suffixCSSClass: {
+              configurable: true,
+              value: "w-sidebar-category-lock",
+            },
+          });
+
+          if (!link.suffixComponent) {
             Object.defineProperties(link, {
               suffixComponent: {
                 configurable: true,
