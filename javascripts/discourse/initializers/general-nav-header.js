@@ -3,6 +3,7 @@ import categoryStyleType from "discourse/lib/category-style-type";
 import escape from "discourse/lib/escape";
 import { getURLWithCDN } from "discourse/lib/get-url";
 import { withPluginApi } from "discourse/lib/plugin-api";
+import PreloadStore from "discourse/lib/preload-store";
 import { customPanels } from "discourse/lib/sidebar/custom-sections";
 import DiscourseURL from "discourse/lib/url";
 import Category from "discourse/models/category";
@@ -53,6 +54,9 @@ function extendCommunitySections(api, siteSettings) {
   const interfaceColor = api.container.lookup("service:interface-color");
   const session = api.container.lookup("service:session");
   const logoIcon = "wiblio-general-nav-logo";
+  const communityWideIds = new Set(
+    PreloadStore.get("wiblio:community-wide-category-ids")
+  );
 
   api.registerIconRenderer({
     name: logoIcon,
@@ -112,9 +116,10 @@ function extendCommunitySections(api, siteSettings) {
             suffixType: { configurable: true, value: "icon" },
             suffixValue: {
               configurable: true,
-              value: category.read_restricted
-                ? "category.restricted"
-                : undefined,
+              value:
+                category.read_restricted && !communityWideIds.has(category.id)
+                  ? "category.restricted"
+                  : undefined,
             },
             suffixCSSClass: {
               configurable: true,
