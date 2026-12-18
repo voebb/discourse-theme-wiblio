@@ -1,5 +1,6 @@
 import { apiInitializer } from "discourse/lib/api";
 
-export default apiInitializer((/* api */) => {
-  // Your code here (uncomment api above to use it)
+export default apiInitializer((api) => {
+  // Keep native profile links, without the user card intercepting clicks.
+  api.renderInOutlet("user-card-content-container", <template></template>);
 });
